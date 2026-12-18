@@ -7,6 +7,7 @@
 :root{--bg:#080b16;--panel:#111a2e;--line:#2b3d60;--cyan:#5ce7ff;--pink:#ff58d6;--txt:#f3f6ff;--muted:#a5b2cf}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#1b3159 0,#080b16 48%);color:var(--txt);font:16px system-ui,Arial}
 header{padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid #293957;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.header-link{display:inline-block;padding:10px 15px;border:1px solid #5ce7ff;border-radius:10px;background:linear-gradient(90deg,#087e9c,#723db0);color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.8px}
 .logo{font-weight:950;font-size:25px;letter-spacing:2px}.logo span{color:var(--cyan)}.tag{font-size:12px;color:var(--muted);letter-spacing:1px}
 main{max-width:1120px;margin:auto;padding:26px 18px 65px}.hero{padding:14px 0 24px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.03;margin:8px 0}.hero p{color:var(--muted);max-width:680px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(145deg,#172541,#101629);border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;min-height:290px}.art{height:130px;border-radius:12px;margin-bottom:13px;display:grid;place-items:center;font-size:58px;overflow:hidden}.rift{background:linear-gradient(135deg,#152c57,#562a65)}.night{background:linear-gradient(135deg,#081b27,#263044)}.future{background:linear-gradient(135deg,#17223b,#252b48)}.card h2{margin:0 0 5px}.card p{color:var(--muted);font-size:14px;flex:1;margin:0 0 13px}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,#087e9c,#723db0);color:white;padding:12px 16px;font-weight:800;cursor:pointer}.btn.secondary{background:#1b2945;border:1px solid #3c5076}.btn:disabled{opacity:.45;cursor:not-allowed}.tagpill{display:inline-block;border:1px solid #315d77;color:var(--cyan);border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:1px}
@@ -91,7 +92,7 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 
 </style></head>
 <body>
-<header><div><div class="logo">NEXUS <span>LEARNING</span></div><div class="tag">PLAY BEYOND THE ORDINARY</div></div><span class="tagpill">RELEASE 04 · GAMING HUB</span></header>
+<header><div><div class="logo">NEXUS <span>LEARNING</span></div><div class="tag">PLAY BEYOND THE ORDINARY</div></div><div class="header-actions"><a class="header-link" href="explore.html" target="_blank" rel="noopener noreferrer">EXPLORE ↗</a><span class="tagpill">RELEASE 04 · GAMING HUB</span></div></header>
 <main>
 <section class="hero"><div class="eyebrow">YOUR GAME LIBRARY STARTS HERE</div><h1>Find your <span style="color:var(--cyan)">next game.</span></h1><p>Browse by game type. Play NEXUS-made games right here, or open supported games on their official websites. Built for keyboard, phone and iPad.</p></section>
 <nav class="category-nav" aria-label="Game categories">
@@ -121,26 +122,8 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
     <button role="tab" aria-selected="false" onclick="loadSite('bloxity',this)">Bloxity</button>
     <button role="tab" aria-selected="false" onclick="loadSite('custom',this)">Custom Website</button>
     <button role="tab" aria-selected="false" onclick="loadBrowserTab(this)">🌐 Browser</button>
-    <button role="tab" aria-selected="false" onclick="loadGameSearchTab(this)">🔎 Game Search</button>
   </div>
-  <div id="gameSearchPanel" style="display:none">
-    <div class="game-finder" aria-label="Find games">
-      <label class="finder-field" for="gameSearch">SEARCH GAMES
-        <input id="gameSearch" type="search" placeholder="Search by game name..." autocomplete="off" oninput="filterGames()">
-      </label>
-      <label class="finder-field" for="gameCategory">CHOOSE CATEGORY
-        <select id="gameCategory" onchange="chooseGameCategory(this.value)">
-          <option value="all">All categories</option>
-          <option value="two">2D Games</option>
-          <option value="three">3D Games</option>
-          <option value="console">Console</option>
-          <option value="online">Online &amp; Cloud</option>
-        </select>
-      </label>
-      <span id="gameSearchCount" class="finder-count" aria-live="polite">Showing all games</span>
-    </div>
-    <p class="webhub-note">Search your NEXUS game library by name, or choose a category to filter the games shown below.</p>
-  </div>
+  <div id="gameSearchPanel" style="display:none"></div>
   <div id="webContentPanel">
   <div class="webframe-wrap"><iframe id="siteFrame" title="Selected gaming website" src="https://now.gg/" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="browserFrameHost" style="display:none"></div></div>
   <div class="webhub-tools"><a id="openSite" href="https://now.gg/" target="_blank" rel="noopener noreferrer">OPEN THIS SITE IN NEW TAB ↗</a><input id="customSite" type="url" inputmode="url" placeholder="https://example.com" aria-label="Custom website address"><button type="button" onclick="loadCustomSite()">GO</button></div>
