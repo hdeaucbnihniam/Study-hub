@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXUS INSTANT PLAY</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111b31;--line:#344969;--cyan:#65eaff;--text:#f4f7ff;--muted:#a7b4cd}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
+body{display:flex;flex-direction:column}.top{flex:0 0 auto;min-height:76px;padding:10px clamp(12px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#090f20;border-bottom:1px solid #293957}
+.brand{min-width:0}.pill{display:inline-block;border:1px solid #42647c;border-radius:30px;padding:5px 12px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.8px}.heading{margin:5px 0 0;font-size:clamp(17px,2.2vw,27px);font-weight:950;line-height:1.15;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1px solid #3c5076;border-radius:10px;background:#1b2945;color:white;text-decoration:none;font-weight:900;cursor:pointer;white-space:nowrap}.actions a:hover,.actions button:hover{border-color:var(--cyan)}
+.sub{margin:0;padding:7px clamp(12px,3vw,36px);font-size:12px;color:var(--muted);background:#0b1325}.stage{flex:1;min-height:0;padding:10px clamp(8px,2vw,24px) clamp(8px,1.5vw,18px);display:flex}.frame{position:relative;flex:1;min-width:0;min-height:0;background:#000;border:1px solid #293957;border-radius:12px;overflow:hidden}.frame iframe{display:block;width:100%;height:100%;border:0;background:#000}.loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#c5d1e8;background:#080d1b;pointer-events:none}.loading strong{display:block;font-size:20px;margin-bottom:7px;color:white}.bottom{flex:0 0 auto;padding:6px 14px 9px;text-align:center;font-size:11px;color:#8090ad}
+@media(max-width:650px){.top{align-items:flex-start;flex-direction:column;padding:9px 11px;gap:8px}.actions{width:100%}.actions a,.actions button{flex:1;padding:9px 8px;font-size:12px}.sub{padding:5px 11px}.stage{padding:6px}.frame{border-radius:8px}.bottom{padding:4px 8px 6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="pill">NEXUS INSTANT PLAY</span><h1 class="heading" id="gameTitle">Loading game… — PLAYING IN NEXUS</h1></div><nav class="actions"><a href="index.html">← BACK TO GAMES</a><a id="openOutside" href="https://example.com/" target="_blank" rel="noopener noreferrer">OPEN GAME OUTSIDE ↗</a><button type="button" onclick="closeGameTab()">CLOSE GAME</button></nav></header>
+<p class="sub">Playing inside NEXUS. If the game does not load, its website may block embedded play. Use OPEN GAME OUTSIDE to try the official page.</p>
+<main class="stage"><div class="frame"><iframe id="gameFrame" title="NEXUS game" allow="autoplay; fullscreen *; gamepad; clipboard-read; clipboard-write" allowfullscreen webkitallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="loading" id="loading"><div><strong>Loading your game…</strong>The game is opening in the NEXUS player.</div></div></div></main>
+<footer class="bottom">NEXUS LEARNING · INSTANT PLAY</footer>
+<script>
+const params=new URLSearchParams(location.search);const raw=params.get('url')||'';const title=params.get('title')||'NEXUS Game';
+let safe='';try{const u=new URL(raw);if(['http:','https:'].includes(u.protocol))safe=u.href}catch(e){}
+document.title=title+' — NEXUS INSTANT PLAY';document.getElementById('gameTitle').textContent=title+' — PLAYING IN NEXUS';
+const frame=document.getElementById('gameFrame'),outside=document.getElementById('openOutside');
+if(safe){outside.href=safe;frame.src=safe;frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none'})}else{document.getElementById('loading').innerHTML='<div><strong>No game address provided</strong>Go back to the NEXUS game library and choose PLAY.</div>';outside.style.display='none'}
+function closeGameTab(){if(history.length>1)history.back();else location.href='index.html'}
+</script>
+</body></html>
