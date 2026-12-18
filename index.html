@@ -20,44 +20,15 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 .overlay{position:fixed;inset:0;display:grid;place-items:center;background:#03050dcc;z-index:20;padding:20px}.overlay.hidden{display:none}.dialog{max-width:470px;width:100%;background:#111b31;border:1px solid #48618a;border-radius:16px;padding:24px;text-align:center}.dialog h2{font-size:30px;margin:0 0 8px}.dialog p{color:#b4c1da}.dialog .btn{margin:5px}
 @media(max-width:700px){.touch{display:flex}.gamebox{padding:8px}.gamehead{align-items:flex-start}.hud{font-size:11px}}
 
-/* RELEASE 03 category hub + responsive touch controls */
 .category-nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 24px;position:sticky;top:0;z-index:5;padding:10px 0;background:#080d18eF;backdrop-filter:blur(12px)}
 .category-nav button{border:1px solid #34496d;background:#121e35;color:#dce9ff;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer}
 .category-nav button.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#6adff5;color:#fff}
-.game-finder{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(190px,1fr) auto;gap:12px;align-items:end;margin:-10px 0 24px;padding:15px;border:1px solid #2b3d60;border-radius:15px;background:#101a2d}
-.finder-field{display:flex;flex-direction:column;gap:7px;color:#9fb4d6;font-size:11px;font-weight:900;letter-spacing:1px}
-.finder-field input,.finder-field select{width:100%;min-height:43px;border:1px solid #34496d;border-radius:9px;background:#080f1e;color:#f3f6ff;padding:10px 12px;font:inherit;font-size:14px;letter-spacing:0;outline:none}
-.finder-field input:focus,.finder-field select:focus{border-color:#5ce7ff;box-shadow:0 0 0 2px #5ce7ff22}
-.finder-count{color:#a5b2cf;font-size:12px;padding:0 2px 12px;white-space:nowrap}
-@media(max-width:650px){.game-finder{grid-template-columns:1fr}.finder-count{padding:0}}
 .game-section{margin:24px 0 32px}.game-section h2{font-size:25px;margin:0 0 5px}.section-desc{color:var(--muted);margin:0 0 15px;font-size:14px}.external{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.external a{display:inline-block;text-decoration:none;color:#fff;background:#1b2945;border:1px solid #3c5076;border-radius:10px;padding:11px 14px;font-weight:800}.external a:hover{border-color:var(--cyan)}
 .card .art{position:relative}.art.rift{background:linear-gradient(#6bd5ff 0 58%,#a8e86d 58% 100%)}.art.rift:before{content:'☁️     ☁️';position:absolute;top:12px;left:15px;font-size:24px;letter-spacing:12px}.art.rift:after{content:'🟩 🟫 🟨 🟩';position:absolute;bottom:9px;font-size:25px;letter-spacing:3px}.art.night{background:radial-gradient(circle at 50% 30%,#35456b,#08111f 70%)}
 .touch{display:none;justify-content:space-between;align-items:end;gap:14px;margin-top:12px;user-select:none;-webkit-user-select:none;touch-action:none}.touch .pad,.touch .actions{display:flex;gap:8px;align-items:center}.touch button{min-width:58px;min-height:54px;font-size:21px;font-weight:900;border:1px solid #6686b7;border-radius:15px;background:linear-gradient(145deg,#263d66,#121f39);color:white;box-shadow:0 4px 0 #080e1a;touch-action:none;user-select:none;-webkit-user-select:none}.touch button:active{transform:translateY(3px);box-shadow:0 1px 0 #080e1a;background:#315b88}.touch .flash-btn{font-size:14px;min-width:72px}
 @media(max-width:700px){.touch{display:flex}.gamebox{padding:8px}.gamehead{align-items:flex-start}.hud{font-size:11px}.category-nav{position:relative}.category-nav button{font-size:12px;padding:9px 11px}.canvaswrap{padding:3px}.gameModal{padding:4px}}
 @media(pointer:coarse){.touch{display:flex}}
 
-<style>
-/* NEXUS in-site web tabs */
-.webhub{margin:22px 0 30px;padding:16px;background:linear-gradient(145deg,#111d34,#0c1425);border:1px solid #31486d;border-radius:18px;box-shadow:0 16px 40px #0005}
-.webhub-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.webhub-head h2{margin:0;font-size:23px}.webtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;scrollbar-width:thin}
-.webtabs button{white-space:nowrap;border:1px solid #3a5077;background:#172541;color:#eaf3ff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
-.webtabs button.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#71e6ff}
-.webframe-wrap{position:relative;background:#050914;border:1px solid #344969;border-radius:13px;overflow:hidden}
-#siteFrame{display:block;width:100%;height:min(72vh,760px);min-height:430px;border:0;background:#fff}
-.webhub-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.webhub-tools input{flex:1;min-width:190px;background:#080f1e;border:1px solid #40577d;color:#fff;border-radius:9px;padding:11px 12px;font:inherit}
-.webhub-tools a,.webhub-tools button{border:1px solid #3c5076;background:#1b2945;color:#fff;border-radius:9px;padding:11px 14px;font-weight:800;text-decoration:none;cursor:pointer}
-.webhub-note{font-size:12px;color:#a5b2cf;margin:10px 2px 0;line-height:1.5}
-@media(max-width:650px){.webhub{padding:10px}.webtabs button{padding:10px 12px;font-size:13px}#siteFrame{height:65vh;min-height:380px}.webhub-head h2{font-size:19px}}
-
-.browser-tab-strip{display:flex;gap:7px;overflow-x:auto;padding:10px 2px;background:#0a1222;border:1px solid #344969;border-top:0;border-radius:0 0 12px 12px}
-.browser-tab{display:flex;align-items:center;gap:8px;max-width:220px;min-width:105px;padding:8px 10px;border:1px solid #3a5077;border-radius:9px;background:#172541;color:#eaf3ff;font-size:12px;font-weight:800;cursor:pointer}
-.browser-tab.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#71e6ff}
-.browser-tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.browser-tab button{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;padding:0 2px}
-#browserFrameHost{width:100%;height:min(72vh,760px);min-height:430px;background:#fff}
-#browserFrameHost iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .amaze-card{min-height:310px}
 .amaze-art-link{display:block;height:145px;margin-bottom:13px;border-radius:12px;overflow:hidden;background:#080d18}
 .amaze-art{display:block;width:100%;height:100%;object-fit:cover}
@@ -92,7 +63,7 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 
 </style></head>
 <body>
-<header><div><div class="logo">NEXUS <span>LEARNING</span></div><div class="tag">PLAY BEYOND THE ORDINARY</div></div><div class="header-actions"><a class="header-link" href="explore.html" target="_blank" rel="noopener noreferrer">EXPLORE ↗</a><span class="tagpill">RELEASE 04 · GAMING HUB</span></div></header>
+<header><div><div class="logo">NEXUS <span>LEARNING</span></div><div class="tag">PLAY BEYOND THE ORDINARY</div></div><div class="header-actions"><a class="header-link" href="explore.html">EXPLORE ↗</a><span class="tagpill">RELEASE 04 · GAMING HUB</span></div></header>
 <main>
 <section class="hero"><div class="eyebrow">YOUR GAME LIBRARY STARTS HERE</div><h1>Find your <span style="color:var(--cyan)">next game.</span></h1><p>Browse by game type. Play NEXUS-made games right here, or open supported games on their official websites. Built for keyboard, phone and iPad.</p></section>
 <nav class="category-nav" aria-label="Game categories">
@@ -204,90 +175,7 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 <div id="gameModal"><div class="gamebox"><div class="gamehead"><div><span class="tagpill" id="genre">GAME</span><h2 id="gameTitle">Game</h2><div class="hud" id="hud"></div></div><button class="btn secondary" onclick="quitGame()">EXIT GAME</button></div><div class="canvaswrap"><canvas id="screen" width="960" height="540"></canvas></div><div class="instructions" id="help"></div><div class="touch" id="touch"></div><div class="gameactions"><button class="btn secondary" onclick="restartCurrent()">RESTART</button><button class="btn secondary" onclick="pauseToggle()" id="pauseBtn">PAUSE</button></div></div></div>
 <div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="ovTitle">LEVEL COMPLETE</h2><p id="ovText"></p><div id="ovButtons"></div></div></div>
 <script>
-const siteChoices={nowgg:{name:'now.gg',url:'https://now.gg/',note:'now.gg homepage. Its official developer embed module is for approved game embeds and requires a whitelisted domain plus client/app credentials.'},bloxity:{name:'Bloxity',url:'https://bloxity.io/',note:'Trying to show the official Bloxity website inside NEXUS. If Bloxity blocks iframe embedding, use OPEN Bloxity IN NEW TAB below.'},xbox:{name:'Xbox Cloud Gaming',url:'https://www.xbox.com/play',note:'Xbox Cloud Gaming may refuse iframe display. It is officially playable in supported browsers by visiting xbox.com/play and signing in.'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/',note:'GeForce NOW may block iframe display or require its own sign-in flow. Open it in a new tab if needed.'},roblox:{name:'Roblox',url:'https://www.roblox.com/',note:'Roblox may block iframe display and may require its own login or app/player.'},r6:{name:'R6',url:'https://chezburgar.github.io/R6/',note:'R6 opens the supplied R6 website inside the NEXUS Explore area when the site permits embedding.'},custom:{name:'Custom Website',url:'',note:'Enter a website address below to open it in the NEXUS Browser.'}};
-function loadSite(key,button){
-  const choice=siteChoices[key];if(!choice)return;
-  document.getElementById('gameSearchPanel').style.display='none';
-  document.getElementById('webContentPanel').style.display='block';
-  document.getElementById('browserTools').style.display='none';
-  document.getElementById('browserTabStrip').style.display='none';document.getElementById('browserFrameHost').style.display='none';document.getElementById('siteFrame').style.display='block';
-  document.getElementById('customSite').style.display='';
-  document.getElementById('openSite').style.display='';
-  document.querySelectorAll('.webtabs button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
-  if(button){button.classList.add('active');button.setAttribute('aria-selected','true')}
-  if(key==='custom'){document.getElementById('customSite').value='';document.getElementById('customSite').placeholder='https://example.com';document.getElementById('webNote').textContent=choice.note;return}
-  const frame=document.getElementById('siteFrame');frame.src=choice.url;
-  document.getElementById('openSite').href=choice.url;
-  document.getElementById('openSite').textContent='OPEN '+choice.name.toUpperCase()+' IN NEW TAB ↗';
-  document.getElementById('webNote').textContent=choice.note+' If the embedded view is blank or refuses to connect, use the new-tab button. Some services restrict iframe embedding.';
-}
-function activateWebTab(button){
-  document.querySelectorAll('.webtabs button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
-  if(button){button.classList.add('active');button.setAttribute('aria-selected','true')}
-}
-let nexusBrowserTabs=[];let nexusBrowserActive=-1;let nexusBrowserId=0;
-function browserNormalize(raw){
-  raw=(raw||'').trim();if(!raw)return '';
-  let target;if(/^https?:\/\//i.test(raw))target=raw;
-  else if(/^[a-z0-9.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw))target='https://'+raw;
-  else target='https://www.google.com/search?q='+encodeURIComponent(raw);
-  try{const u=new URL(target);if(!['http:','https:'].includes(u.protocol))return '';return u.href}catch(e){return ''}
-}
-function browserShow(){
-  document.getElementById('siteFrame').style.display='none';
-  document.getElementById('browserFrameHost').style.display='block';
-  document.getElementById('browserTools').style.display='flex';
-  document.getElementById('browserTabStrip').style.display='flex';
-  document.getElementById('customSite').style.display='none';document.getElementById('openSite').style.display='none';
-  document.getElementById('gameSearchPanel').style.display='none';document.getElementById('webContentPanel').style.display='block';
-}
-function renderBrowserTabs(){
-  const strip=document.getElementById('browserTabStrip');strip.innerHTML='';
-  nexusBrowserTabs.forEach((tab,i)=>{
-    const b=document.createElement('div');b.className='browser-tab'+(i===nexusBrowserActive?' active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===nexusBrowserActive?'true':'false');b.tabIndex=0;
-    const label=document.createElement('span');label.textContent=tab.title||new URL(tab.url).hostname;b.appendChild(label);
-    const close=document.createElement('button');close.type='button';close.textContent='×';close.title='Close tab';close.setAttribute('aria-label','Close '+label.textContent);close.onclick=(ev)=>{ev.stopPropagation();closeBrowserTab(i)};b.appendChild(close);
-    b.onclick=()=>switchBrowserTab(i);b.onkeydown=(ev)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();switchBrowserTab(i)}};strip.appendChild(b);
-  });
-}
-function updateBrowserControls(){
-  const tab=nexusBrowserTabs[nexusBrowserActive];if(!tab)return;
-  document.getElementById('browserAddress').value=tab.url;
-  document.getElementById('openBrowserPage').href=tab.url;
-  document.getElementById('webNote').textContent='NEXUS Browser · '+tab.url+' · If the site says it refused to connect, it blocks iframe embedding. Use OPEN OUTSIDE to visit it directly.';
-}
-function newBrowserTab(url='https://www.google.com/'){ 
-  browserShow();const target=browserNormalize(url)||'https://www.google.com/';
-  const frame=document.createElement('iframe');frame.title='NEXUS Browser tab';frame.allow='fullscreen; autoplay; gamepad; clipboard-read; clipboard-write';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=target;
-  const host=document.getElementById('browserFrameHost');host.appendChild(frame);
-  nexusBrowserTabs.push({id:++nexusBrowserId,url:target,title:new URL(target).hostname,history:[target],historyIndex:0,frame});
-  nexusBrowserActive=nexusBrowserTabs.length-1;syncBrowserFrames();renderBrowserTabs();updateBrowserControls();
-}
-function syncBrowserFrames(){nexusBrowserTabs.forEach((t,i)=>{t.frame.style.display=i===nexusBrowserActive?'block':'none'});}
-function switchBrowserTab(i){if(!nexusBrowserTabs[i])return;nexusBrowserActive=i;syncBrowserFrames();renderBrowserTabs();updateBrowserControls();}
-function closeBrowserTab(i){const tab=nexusBrowserTabs[i];if(!tab)return;tab.frame.remove();nexusBrowserTabs.splice(i,1);if(!nexusBrowserTabs.length){nexusBrowserActive=-1;newBrowserTab('https://www.google.com/');return}if(nexusBrowserActive>=i)nexusBrowserActive=Math.max(0,nexusBrowserActive-1);syncBrowserFrames();renderBrowserTabs();updateBrowserControls();}
-function loadBrowserTab(button){activateWebTab(button);browserShow();if(nexusBrowserActive<0)newBrowserTab('https://www.google.com/');else{syncBrowserFrames();renderBrowserTabs();updateBrowserControls();}}
-function loadGameSearchTab(button){
-  activateWebTab(button);document.getElementById('webContentPanel').style.display='none';document.getElementById('browserTools').style.display='none';document.getElementById('browserTabStrip').style.display='none';document.getElementById('gameSearchPanel').style.display='block';document.getElementById('gameSearch')?.focus();document.getElementById('webNote').textContent='Game Search: search your NEXUS library or choose a category. Matching games will appear in the library below.';
-}
-function navigateBrowser(focus=true){
-  const field=document.getElementById('browserAddress');const target=browserNormalize(field.value);
-  if(!target){document.getElementById('webNote').textContent='Enter a valid website address or search phrase.';field.focus();return}
-  if(nexusBrowserActive<0){newBrowserTab(target);return}
-  const tab=nexusBrowserTabs[nexusBrowserActive];tab.url=target;tab.history=tab.history.slice(0,tab.historyIndex+1);tab.history.push(target);tab.historyIndex++;tab.title=new URL(target).hostname;tab.frame.src=target;updateBrowserControls();renderBrowserTabs();if(focus)field.focus();
-}
-function browserBack(){const t=nexusBrowserTabs[nexusBrowserActive];if(!t)return;if(t.historyIndex>0){t.historyIndex--;t.url=t.history[t.historyIndex];t.frame.src=t.url;updateBrowserControls();renderBrowserTabs()}else{try{t.frame.contentWindow.history.back()}catch(e){}}}
-function browserReload(){const t=nexusBrowserTabs[nexusBrowserActive];if(t){try{t.frame.contentWindow.location.reload()}catch(e){t.frame.src=t.url}}}
-document.getElementById('browserAddress').addEventListener('keydown',e=>{if(e.key==='Enter')navigateBrowser()});
-function openInNexusBrowser(url){
-  const browserTabButton=document.querySelector('.webtabs button[onclick^="loadBrowserTab"]');
-  if(browserTabButton)loadBrowserTab(browserTabButton);else browserShow();
-  newBrowserTab(url);
-  const address=document.getElementById('browserAddress');if(address)address.value=browserNormalize(url)||url;
-  const hub=document.querySelector('.webhub');if(hub)hub.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function loadCustomSite(){const raw=document.getElementById('customSite').value.trim();if(!raw){document.getElementById('customSite').focus();return}const target=browserNormalize(raw);if(!target){document.getElementById('webNote').textContent='Enter a valid http:// or https:// website address.';return}openInNexusBrowser(target);}
-document.getElementById('customSite').addEventListener('keydown',e=>{if(e.key==='Enter')loadCustomSite()});
+function openInNexusBrowser(url){window.open(url,'_blank','noopener,noreferrer');}
 let selectedGameCategory='all';
 function showCategory(which,button){
   selectedGameCategory=which;
@@ -301,22 +189,18 @@ function chooseGameCategory(which){
   showCategory(which,button||null);
 }
 function filterGames(){
-  const query=(document.getElementById('gameSearch')?.value||'').trim().toLowerCase();
   let visible=0;
   document.querySelectorAll('.game-section').forEach(section=>{
     const categoryMatch=selectedGameCategory==='all'||section.dataset.category===selectedGameCategory;
     let sectionVisible=0;
     section.querySelectorAll('.card').forEach(card=>{
-      const text=card.innerText.toLowerCase();
-      const matches=categoryMatch&&(!query||text.includes(query));
-      card.style.display=matches?'':'none';
-      if(matches){visible++;sectionVisible++;}
+      card.style.display=categoryMatch?'':'none';
+      if(categoryMatch){visible++;sectionVisible++;}
     });
     section.style.display=categoryMatch&&sectionVisible>0?'':'none';
   });
-  const count=document.getElementById('gameSearchCount');
-  if(count)count.textContent=query?`${visible} matching game${visible===1?'':'s'}`:`Showing ${visible} game${visible===1?'':'s'}`;
 }
+
 const modal=document.getElementById('gameModal'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay');
 let current='',raf=0,last=0,paused=false,keys={},touchKeys={},state=null;
 const W=960,H=540;
