@@ -73,6 +73,20 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 .boxity-frame-wrap iframe{display:block;width:100%;height:100%;border:0}
 @media(max-width:650px){.boxity-embed{padding:10px}.boxity-frame-wrap{aspect-ratio:4/3;min-height:380px}}
 
+
+/* NEXUS multi-tab search engine */
+#searchEnginePanel{display:none}
+.search-engine{background:#080f1e;border:1px solid #344969;border-radius:14px;overflow:hidden}
+.se-toolbar,.se-tabbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;background:#111d34;border-bottom:1px solid #344969}
+.se-tabbar{padding:8px;overflow-x:auto}
+.se-tab{border:1px solid #3a5077;background:#172541;color:#eaf3ff;border-radius:9px;padding:8px 11px;white-space:nowrap;cursor:pointer}
+.se-tab.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#71e6ff}
+.se-toolbar input{flex:1;min-width:160px;background:#080f1e;border:1px solid #40577d;color:#fff;border-radius:9px;padding:11px;font:inherit}
+.se-toolbar select,.se-toolbar button{background:#1b2945;border:1px solid #3c5076;color:#fff;border-radius:9px;padding:10px 12px;font-weight:800;cursor:pointer}
+.se-view{width:100%;height:min(72vh,760px);min-height:420px;border:0;display:block;background:white}
+.se-help{padding:10px 13px;color:#a5b2cf;font-size:12px}
+@media(max-width:650px){.se-toolbar{gap:6px}.se-toolbar input{min-width:100%;order:2}.se-view{height:65vh;min-height:360px}}
+
 </style>
 
 </style></head>
@@ -83,22 +97,6 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 <nav class="category-nav" aria-label="Game categories">
 <button class="active" onclick="showCategory('all',this)">ALL GAMES</button><button onclick="showCategory('two',this)">2D GAMES</button><button onclick="showCategory('three',this)">3D GAMES</button><button onclick="showCategory('console',this)">CONSOLE</button><button onclick="showCategory('online',this)">ONLINE & CLOUD</button>
 </nav>
-
-<div class="game-finder" aria-label="Find games">
-  <label class="finder-field" for="gameSearch">SEARCH GAMES
-    <input id="gameSearch" type="search" placeholder="Search by game name..." autocomplete="off" oninput="filterGames()">
-  </label>
-  <label class="finder-field" for="gameCategory">CHOOSE CATEGORY
-    <select id="gameCategory" onchange="chooseGameCategory(this.value)">
-      <option value="all">All categories</option>
-      <option value="two">2D Games</option>
-      <option value="three">3D Games</option>
-      <option value="console">Console</option>
-      <option value="online">Online &amp; Cloud</option>
-    </select>
-  </label>
-  <span id="gameSearchCount" class="finder-count" aria-live="polite">Showing all games</span>
-</div>
 
 <div class="utility-nav" aria-label="NEXUS utilities">
 <button type="button" onclick="toggleUtility('codesPanel')">CODES</button>
@@ -123,11 +121,49 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
     <button role="tab" aria-selected="false" onclick="loadSite('bloxity',this)">Bloxity</button>
     <button role="tab" aria-selected="false" onclick="loadSite('custom',this)">Custom Website</button>
     <button role="tab" aria-selected="false" onclick="loadBrowserTab(this)">🌐 Browser</button>
+    <button role="tab" aria-selected="false" onclick="loadSearchEngineTab(this)">🔎 Search Engine</button>
+    <button role="tab" aria-selected="false" onclick="loadGameSearchTab(this)">🎮 Game Search</button>
   </div>
+  <div id="gameSearchPanel" style="display:none">
+    <div class="game-finder" aria-label="Find games">
+      <label class="finder-field" for="gameSearch">SEARCH GAMES
+        <input id="gameSearch" type="search" placeholder="Search by game name..." autocomplete="off" oninput="filterGames()">
+      </label>
+      <label class="finder-field" for="gameCategory">CHOOSE CATEGORY
+        <select id="gameCategory" onchange="chooseGameCategory(this.value)">
+          <option value="all">All categories</option>
+          <option value="two">2D Games</option>
+          <option value="three">3D Games</option>
+          <option value="console">Console</option>
+          <option value="online">Online &amp; Cloud</option>
+        </select>
+      </label>
+      <span id="gameSearchCount" class="finder-count" aria-live="polite">Showing all games</span>
+    </div>
+    <p class="webhub-note">Search your NEXUS game library by name, or choose a category to filter the games shown below.</p>
+  </div>
+  <div id="searchEnginePanel">
+    <div class="search-engine">
+      <div class="se-tabbar" id="searchEngineTabs" role="tablist" aria-label="Browser tabs"></div>
+      <div class="se-toolbar">
+        <button type="button" onclick="searchEngineBack()" title="Back">←</button>
+        <button type="button" onclick="searchEngineReload()" title="Reload">↻</button>
+        <select id="searchProvider" aria-label="Search engine"><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option></select>
+        <input id="searchEngineAddress" type="text" placeholder="Search the web or enter a website address" aria-label="Search or website address">
+        <button type="button" onclick="searchEngineGo()">GO</button>
+        <button type="button" onclick="searchEngineNewTab()">＋ NEW TAB</button>
+        <a id="searchEngineExternal" href="https://www.google.com/" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none;border:1px solid #3c5076;background:#1b2945;border-radius:9px;padding:10px 12px;font-weight:800">OPEN OUTSIDE ↗</a>
+      </div>
+      <iframe id="searchEngineFrame" class="se-view" title="NEXUS Search Engine" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="se-help" id="searchEngineHelp">Use the address bar to search or visit a site. If a page blocks embedding, choose OPEN OUTSIDE.</div>
+    </div>
+  </div>
+  <div id="webContentPanel">
   <div class="webframe-wrap"><iframe id="siteFrame" title="Selected gaming website" src="https://now.gg/" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="webhub-tools"><a id="openSite" href="https://now.gg/" target="_blank" rel="noopener noreferrer">OPEN THIS SITE IN NEW TAB ↗</a><input id="customSite" type="url" inputmode="url" placeholder="https://example.com" aria-label="Custom website address"><button type="button" onclick="loadCustomSite()">GO</button></div>
   <div class="webhub-tools" id="browserTools" style="display:none"><input id="browserAddress" type="text" inputmode="url" placeholder="Search the web or enter a website address" aria-label="Browser search or web address"><button type="button" onclick="navigateBrowser()">GO</button><a id="openBrowserPage" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">OPEN PAGE IN NEW TAB ↗</a></div>
   <p class="webhub-note" id="webNote">If the page appears blank or says it refused to connect, that website blocks being shown inside other websites. Use “Open this site in new tab” instead. NEXUS cannot bypass a site's security or sign-in rules.</p>
+  </div>
 </section>
 
 <section class="game-section" data-category="two"><h2>🕹️ 2D Games</h2><p class="section-desc">Platformers, adventures and side-scrolling action.</p><div class="cards">
@@ -216,6 +252,9 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 const siteChoices={nowgg:{name:'now.gg',url:'https://now.gg/',note:'now.gg homepage. Its official developer embed module is for approved game embeds and requires a whitelisted domain plus client/app credentials.'},bloxity:{name:'Bloxity',url:'https://bloxity.io/',note:'Trying to show the official Bloxity website inside NEXUS. If Bloxity blocks iframe embedding, use OPEN Bloxity IN NEW TAB below.'},xbox:{name:'Xbox Cloud Gaming',url:'https://www.xbox.com/play',note:'Xbox Cloud Gaming may refuse iframe display. It is officially playable in supported browsers by visiting xbox.com/play and signing in.'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/',note:'GeForce NOW may block iframe display or require its own sign-in flow. Open it in a new tab if needed.'},roblox:{name:'Roblox',url:'https://www.roblox.com/',note:'Roblox may block iframe display and may require its own login or app/player.'}};
 function loadSite(key,button){
   const choice=siteChoices[key];if(!choice)return;
+  document.getElementById('gameSearchPanel').style.display='none';
+  document.getElementById('searchEnginePanel').style.display='none';
+  document.getElementById('webContentPanel').style.display='block';
   document.getElementById('browserTools').style.display='none';
   document.getElementById('customSite').style.display='';
   document.getElementById('openSite').style.display='';
@@ -232,6 +271,9 @@ function activateWebTab(button){
 }
 function loadBrowserTab(button){
   activateWebTab(button);
+  document.getElementById('searchEnginePanel').style.display='none';
+  document.getElementById('gameSearchPanel').style.display='none';
+  document.getElementById('webContentPanel').style.display='block';
   document.getElementById('browserTools').style.display='flex';
   document.getElementById('customSite').style.display='none';
   document.getElementById('openSite').style.display='none';
@@ -239,6 +281,14 @@ function loadBrowserTab(button){
   const field=document.getElementById('browserAddress');
   if(!field.value)field.value='https://www.google.com/';
   navigateBrowser(false);
+}
+function loadGameSearchTab(button){
+  activateWebTab(button);
+  document.getElementById('searchEnginePanel').style.display='none';
+  document.getElementById('webContentPanel').style.display='none';
+  document.getElementById('gameSearchPanel').style.display='block';
+  document.getElementById('gameSearch')?.focus();
+  document.getElementById('webNote').textContent='Game Search: search your NEXUS library or choose a category. Matching games will appear in the library below.';
 }
 function navigateBrowser(focus=true){
   const field=document.getElementById('browserAddress');let raw=(field.value||'').trim();
@@ -254,7 +304,49 @@ function navigateBrowser(focus=true){
   if(focus)field.focus();
 }
 document.getElementById('browserAddress').addEventListener('keydown',e=>{if(e.key==='Enter')navigateBrowser()});
+
+// Multi-tab web search engine. Each tab keeps its own current address.
+let nexusSearchTabs=[];let nexusSearchActive=0;
+function searchEngineNormalize(raw){
+  raw=(raw||'').trim();if(!raw)return '';
+  if(/^https?:\/\//i.test(raw))return raw;
+  if(/^[a-z0-9.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw))return 'https://'+raw;
+  const provider=document.getElementById('searchProvider')?.value||'google';
+  if(provider==='bing')return 'https://www.bing.com/search?q='+encodeURIComponent(raw);
+  if(provider==='duckduckgo')return 'https://duckduckgo.com/?q='+encodeURIComponent(raw);
+  return 'https://www.google.com/search?q='+encodeURIComponent(raw);
+}
+function searchEngineRenderTabs(){
+  const bar=document.getElementById('searchEngineTabs');bar.innerHTML='';
+  nexusSearchTabs.forEach((tab,i)=>{const b=document.createElement('button');b.className='se-tab'+(i===nexusSearchActive?' active':'');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===nexusSearchActive));b.textContent=tab.title||'New Tab';b.onclick=()=>searchEngineSwitch(i);const x=document.createElement('span');x.textContent=' ×';x.style.marginLeft='7px';x.title='Close tab';x.onclick=e=>{e.stopPropagation();searchEngineClose(i)};b.appendChild(x);bar.appendChild(b)});
+}
+function searchEngineShowCurrent(){
+  const tab=nexusSearchTabs[nexusSearchActive];if(!tab)return;
+  document.getElementById('searchEngineAddress').value=tab.url||'';
+  document.getElementById('searchEngineExternal').href=tab.url||'https://www.google.com/';
+  document.getElementById('searchEngineFrame').src=tab.url||'about:blank';
+  document.getElementById('searchEngineHelp').textContent=tab.url?'Viewing '+tab.url+'. If the website refuses to display here, use OPEN OUTSIDE.':'Enter a search or website address above.';
+  searchEngineRenderTabs();
+}
+function searchEngineNewTab(url='https://www.google.com/'){nexusSearchTabs.push({title:'New Tab',url});nexusSearchActive=nexusSearchTabs.length-1;searchEngineShowCurrent();document.getElementById('searchEngineAddress').focus()}
+function searchEngineSwitch(i){nexusSearchActive=i;searchEngineShowCurrent()}
+function searchEngineClose(i){if(nexusSearchTabs.length===1){nexusSearchTabs[0]={title:'New Tab',url:'https://www.google.com/'};nexusSearchActive=0}else{nexusSearchTabs.splice(i,1);if(nexusSearchActive>=nexusSearchTabs.length)nexusSearchActive=nexusSearchTabs.length-1;else if(i<nexusSearchActive)nexusSearchActive--;}searchEngineShowCurrent()}
+function searchEngineGo(){const raw=document.getElementById('searchEngineAddress').value;const url=searchEngineNormalize(raw);if(!url)return;try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;nexusSearchTabs[nexusSearchActive].url=u.href;nexusSearchTabs[nexusSearchActive].title=(u.hostname||'Website').replace(/^www\./,'').slice(0,20);searchEngineShowCurrent()}catch(e){document.getElementById('searchEngineHelp').textContent='Enter a valid website address or search phrase.'}}
+function searchEngineBack(){try{document.getElementById('searchEngineFrame').contentWindow.history.back()}catch(e){document.getElementById('searchEngineHelp').textContent='This website does not allow NEXUS to control its history. Use its own back button or open it outside.'}}
+function searchEngineReload(){const f=document.getElementById('searchEngineFrame');try{f.contentWindow.location.reload()}catch(e){f.src=nexusSearchTabs[nexusSearchActive]?.url||'about:blank'}}
+function loadSearchEngineTab(button,url){
+  activateWebTab(button);document.getElementById('gameSearchPanel').style.display='none';document.getElementById('webContentPanel').style.display='none';document.getElementById('searchEnginePanel').style.display='block';
+  if(!nexusSearchTabs.length)searchEngineNewTab(url||'https://www.google.com/');else if(url)searchEngineNewTab(url);else searchEngineShowCurrent();
+  if(url)document.getElementById('searchEngineHelp').textContent='Opening this game/site in the NEXUS Search Engine. If embedding is blocked, choose OPEN OUTSIDE.';
+}
+document.getElementById('searchEngineAddress').addEventListener('keydown',e=>{if(e.key==='Enter')searchEngineGo()});
+// Route externally hosted games in the Amaze game cards into the Search Engine tab.
+document.addEventListener('click',e=>{const a=e.target.closest('.amaze-card a[href]');if(!a)return;e.preventDefault();const tab=[...document.querySelectorAll('.webtabs button')].find(b=>b.textContent.includes('Search Engine'));loadSearchEngineTab(tab,a.href);document.querySelector('.webhub').scrollIntoView({behavior:'smooth',block:'start'});});
+
 function loadCustomSite(){
+  document.getElementById('searchEnginePanel').style.display='none';
+  document.getElementById('gameSearchPanel').style.display='none';
+  document.getElementById('webContentPanel').style.display='block';
   document.getElementById('browserTools').style.display='none';
   document.getElementById('customSite').style.display='';
   document.getElementById('openSite').style.display='';
@@ -391,7 +483,7 @@ let ex=ox+s.p.x*cell,ey=oy+s.p.y*cell,mx=ox+s.monster.x*cell,my=oy+s.monster.y*c
 if(s.flash<=0)text('FLASHLIGHT EMPTY — press F to recharge slowly',235,510,15,'#ffadad')}
 function updateRiftDummy(){}
 
-function openBoxityInBrowser(){const tab=[...document.querySelectorAll('.webtabs button')].find(b=>b.textContent.includes('Browser'));loadBrowserTab(tab);document.getElementById('browserAddress').value='https://www.crazygames.com/game/bloxity-io';document.getElementById('openBrowserPage').href='https://www.crazygames.com/game/bloxity-io';document.getElementById('webNote').textContent='Boxity.io needs to open on CrazyGames itself. Use OPEN PAGE IN NEW TAB to play without the embedded-game warning.';document.querySelector('.webhub').scrollIntoView({behavior:'smooth',block:'start'});window.open('https://www.crazygames.com/game/bloxity-io','_blank','noopener');}
+function openBoxityInBrowser(){const tab=[...document.querySelectorAll('.webtabs button')].find(b=>b.textContent.includes('Search Engine'));loadSearchEngineTab(tab,'https://www.crazygames.com/game/bloxity-io');document.querySelector('.webhub').scrollIntoView({behavior:'smooth',block:'start'});}
 function toggleUtility(id){const panel=document.getElementById(id);if(panel)panel.classList.toggle('open')}
 function redeemNexusCode(){const field=document.getElementById('nexusCode');const message=document.getElementById('codeMessage');if(field.value.trim()==='DEVISHERE'){document.getElementById('devModeButton').style.display='inline-block';message.textContent='DEV MODE unlocked.';field.value=''}else{message.textContent='Invalid code.'}}
 </script></body></html>
