@@ -17,12 +17,25 @@ body{display:flex;flex-direction:column}.top{flex:0 0 auto;min-height:76px;paddi
 <p class="sub">Playing inside NEXUS. If the game does not load, its website may block embedded play. Use OPEN GAME OUTSIDE to try the official page.</p>
 <main class="stage"><div class="frame"><iframe id="gameFrame" title="NEXUS game" allow="autoplay; fullscreen *; gamepad; clipboard-read; clipboard-write" allowfullscreen webkitallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="loading" id="loading"><div><strong>Loading your game…</strong>The game is opening in the NEXUS player.</div></div></div></main>
 <footer class="bottom">NEXUS LEARNING · INSTANT PLAY</footer>
+<script src="app-loader.js"></script>
 <script>
-const params=new URLSearchParams(location.search);const raw=params.get('url')||'';const title=params.get('title')||'NEXUS Game';
-let safe='';try{const u=new URL(raw);if(['http:','https:'].includes(u.protocol))safe=u.href}catch(e){}
-document.title=title+' — NEXUS INSTANT PLAY';document.getElementById('gameTitle').textContent=title+' — PLAYING IN NEXUS';
-const frame=document.getElementById('gameFrame'),outside=document.getElementById('openOutside');
-if(safe){outside.href=safe;frame.src=safe;frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none'})}else{document.getElementById('loading').innerHTML='<div><strong>No game address provided</strong>Go back to the NEXUS game library and choose PLAY.</div>';outside.style.display='none'}
+const frame=document.getElementById('gameFrame'),outside=document.getElementById('openOutside'),loading=document.getElementById('loading');
 function closeGameTab(){if(history.length>1)history.back();else location.href='index.html'}
+function showLaunchError(message){
+  loading.innerHTML='<div><strong>Unable to open this app</strong>'+message+'</div>';
+  outside.style.display='none';
+}
+(async function launch(){
+  try{
+    const launch=await window.NexusAppLoader.resolveLaunch(new URLSearchParams(location.search));
+    document.title=launch.title+' — NEXUS INSTANT PLAY';
+    document.getElementById('gameTitle').textContent=launch.title+' — PLAYING IN NEXUS';
+    outside.href=launch.url;
+    frame.src=launch.url;
+    frame.addEventListener('load',()=>{loading.style.display='none'},{once:true});
+  }catch(error){
+    showLaunchError(error.message||'Return to the NEXUS library and choose an app.');
+  }
+})();
 </script>
 </body></html>

@@ -19,3 +19,19 @@ Added a new Mobile-Friendly Multiplayer & Sandbox Games section with Miniblox, 2
 MOBILE MULTIPLAYER CATALOG UPDATE
 Added the following additional games after checking the existing card titles for duplicates: Blombo.io, Mechacraft.io, Car Sky Survival, Sandbox City, Zombie Hunters Online, GoBattle.io, Tribals.io, Vectaria.io, Cryzen.io. Repuls.io and Ducklings.io were already present and were not duplicated. Lurkers.io was left out because its own project information says mobile support is planned for later, not currently available. BayDay.io and Newbz.io were removed from this package and remain pending until explicit approval. Hazmob FPS Save was not added.
 A final duplicate-title cleanup also removed repeated existing cards while keeping the first copy of each game.
+
+
+NEXUS APP LOADER ARCHITECTURE
+New files: apps.json, app-loader.js, service-worker.js.
+- apps.json stores official app destinations separately from the page code.
+- app-loader.js resolves catalog IDs and remains compatible with existing
+  play.html?url=...&title=... links used by game cards.
+- service-worker.js caches only first-party NEXUS shell files for ordinary
+  offline/reliability behavior. It does not intercept or proxy third-party
+  game traffic.
+- Third-party games still load directly from their publishers. Publisher
+  iframe restrictions and school/network policies still apply.
+
+Upload these files together into the same GitHub Pages folder:
+index.html, explore.html, play.html, apps.json, app-loader.js,
+service-worker.js, and README.txt.

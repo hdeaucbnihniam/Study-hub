@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "name": "NEXUS LEARNING app catalog",
+  "description": "Official app destinations loaded directly from their publishers.",
+  "apps": [
+    {
+      "id": "bloxd",
+      "name": "Bloxd.io",
+      "url": "https://bloxd.io/",
+      "kind": "external"
+    },
+    {
+      "id": "fortzone",
+      "name": "Fortzone",
+      "url": "https://fortzone.net/",
+      "kind": "external"
+    },
+    {
+      "id": "bloxity",
+      "name": "Bloxity.io",
+      "url": "https://bloxity.io/",
+      "kind": "external"
+    },
+    {
+      "id": "buildroyale",
+      "name": "BuildRoyale.io",
+      "url": "https://buildroyale.io/",
+      "kind": "external"
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "url": "https://www.roblox.com/",
+      "kind": "external"
+    },
+    {
+      "id": "nowgg",
+      "name": "now.gg",
+      "url": "https://now.gg/",
+      "kind": "external"
+    },
+    {
+      "id": "xbox-cloud",
+      "name": "Xbox Cloud Gaming",
+      "url": "https://www.xbox.com/play",
+      "kind": "external"
+    },
+    {
+      "id": "geforce-now",
+      "name": "GeForce NOW",
+      "url": "https://play.geforcenow.com/",
+      "kind": "external"
+    }
+  ]
+}

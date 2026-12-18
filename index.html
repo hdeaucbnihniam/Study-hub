@@ -127,6 +127,7 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 </main><footer>NEXUS LEARNING · RELEASE 04</footer>
 <div id="gameModal"><div class="gamebox"><div class="gamehead"><div><span class="tagpill" id="genre">GAME</span><h2 id="gameTitle">Game</h2><div class="hud" id="hud"></div></div><button class="btn secondary" onclick="quitGame()">EXIT GAME</button></div><div class="canvaswrap"><canvas height="540" id="screen" width="960"></canvas></div><div class="instructions" id="help"></div><div class="touch" id="touch"></div><div class="gameactions"><button class="btn secondary" onclick="restartCurrent()">RESTART</button><button class="btn secondary" id="pauseBtn" onclick="pauseToggle()">PAUSE</button></div></div></div>
 <div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="ovTitle">LEVEL COMPLETE</h2><p id="ovText"></p><div id="ovButtons"></div></div></div>
+<script src="app-loader.js"></script>
 <script>
 function openInNexusBrowser(url){window.open('explore.html?url='+encodeURIComponent(url),'_blank','noopener,noreferrer');}
 function openNexusInstantPlay(url,title){const q=new URL('play.html',window.location.href);q.searchParams.set('url',url);q.searchParams.set('title',title||'NEXUS Game');const a=document.createElement('a');a.href=q.href;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();}
