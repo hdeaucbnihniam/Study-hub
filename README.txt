@@ -10,3 +10,7 @@ Some game publishers block iframe embedding or require their own sign-in/app. NE
 
 
 LAUNCHER FIX: The Instant Play launcher now creates a direct temporary target=_blank link to play.html (with the game URL/title in the query string), instead of using window.open with noopener/noreferrer window features. This improves compatibility with Safari/mobile popup handling. If the browser or device blocks new tabs, allow pop-ups for your NEXUS site.
+
+
+MOBILE MULTIPLAYER EXPANSION
+Added a new Mobile-Friendly Multiplayer & Sandbox Games section with Miniblox, 2v2.io, Space Wars Battleground, Ultimate Evolution, Crazy City Multiplayer, and Racing: Online!. Mobile/browser compatibility is based on the linked game listings. Games may open on their host page if embedding is blocked.
