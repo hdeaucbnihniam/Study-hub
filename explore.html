@@ -44,7 +44,8 @@ document.getElementById('address').addEventListener('keydown',e=>{if(e.key==='En
 function renderTabs(){const strip=document.getElementById('tabStrip');strip.innerHTML='';pages.forEach((p,i)=>{const item=document.createElement('div');item.className='mini-tab'+(i===active?' active':'');const label=document.createElement('span');label.textContent=p.name;item.appendChild(label);item.onclick=()=>activatePage(i);const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close '+p.name);close.onclick=e=>{e.stopPropagation();closePage(i)};item.appendChild(close);strip.appendChild(item)})}
 function activatePage(i){const p=pages[i];if(!p)return;active=i;document.getElementById('siteFrame').src=p.url;document.getElementById('address').value=p.url;document.getElementById('openExternal').href=p.url;renderTabs()}
 function closePage(i){pages.splice(i,1);if(!pages.length){active=-1;document.getElementById('siteFrame').src='about:blank';document.getElementById('emptyState').style.display='grid';document.getElementById('address').value='';document.getElementById('tabStrip').innerHTML='';return}active=Math.min(active,pages.length-1);activatePage(active)}
-// Open the default website tab when the standalone browser page loads.
-addPage(sites.nowgg.url,sites.nowgg.name);
+// Open a game/site passed from the homepage; otherwise show the default browser tab.
+const launchUrl=new URLSearchParams(window.location.search).get('url');
+if(launchUrl){addPage(launchUrl,new URL(normalize(launchUrl)).hostname)}else{addPage(sites.nowgg.url,sites.nowgg.name)}
 </script>
 </body></html>
