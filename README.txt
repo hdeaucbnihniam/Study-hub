@@ -14,3 +14,8 @@ LAUNCHER FIX: The Instant Play launcher now creates a direct temporary target=_b
 
 MOBILE MULTIPLAYER EXPANSION
 Added a new Mobile-Friendly Multiplayer & Sandbox Games section with Miniblox, 2v2.io, Space Wars Battleground, Ultimate Evolution, Crazy City Multiplayer, and Racing: Online!. Mobile/browser compatibility is based on the linked game listings. Games may open on their host page if embedding is blocked.
+
+
+MOBILE MULTIPLAYER CATALOG UPDATE
+Added the following additional games after checking the existing card titles for duplicates: Blombo.io, Mechacraft.io, Car Sky Survival, Sandbox City, Zombie Hunters Online, GoBattle.io, Tribals.io, Vectaria.io, Cryzen.io. Repuls.io and Ducklings.io were already present and were not duplicated. Lurkers.io was left out because its own project information says mobile support is planned for later, not currently available. BayDay.io and Newbz.io were removed from this package and remain pending until explicit approval. Hazmob FPS Save was not added.
+A final duplicate-title cleanup also removed repeated existing cards while keeping the first copy of each game.
