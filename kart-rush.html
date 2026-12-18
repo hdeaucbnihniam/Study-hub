@@ -1,0 +1,1066 @@
+<html lang="en"><head><base href="https://raw.githubusercontent.com/Spishous/Mario-Kart-html/main/demo/race.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="cache-control" content="max-age=0">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT">
+    <meta http-equiv="pragma" content="no-cache">
+    <title _msttexthash="136409" _msthash="0">Mario kart</title>
+    <link rel="stylesheet" href="./src/css/mario-kart.css">
+    <link rel="preload" as="image" href="./src/map-1c.png">
+<style>@font-face {font-family:"mario kart";src:url("./src/font-Mario-Kart.woff2") format("woff2")}
+html {height:100%}
+body {height:100%;margin:0;position:relative;overflow:hidden;background-image:linear-gradient(0deg, #eff9ff, #4fb9ff);font-family:"mario kart",sans-serif;content-visibility:auto}
+mapr {position:fixed;background-color:#159e28;left:-150%;right:-150%;top:0;bottom:0;height:1000px;width:1000px;z-index:-1;margin:auto auto 0;transform:perspective(560px) rotateX(80deg) translateZ(64px) translateY(50.2%)}
+map {height:1000em;width:1000em;display:block;font-size:1px;align-content:center;background-position:center;backface-visibility:hidden;background-image:url(./src/map-1c.png);background-size:1000em;background-repeat:no-repeat;transform:rotateZ(90deg) translate(170em, 700em);transition:transform 75ms;transform-origin:50% 50%}
+.select-item {background-image:url(./src/selectIrem.png);width:1em;height:1em;background-size:contain;display:inline-block;background-repeat:no-repeat;position:absolute;font-size:110px;left:30px;top:30px}
+item {position:absolute;top:0.1em;bottom:0.1em;left:0.1em;right:0.1em;font-size:0.8em;background-image:url(./src/item.png);background-size:auto 1em;background-position-x:3em}
+#screen {top:0;left:0;right:0;bottom:0;position:absolute;z-index:99;pointer-events:none}
+#timer {color:white;right:30px;top:30px;position:absolute;font-size:2.5rem;text-shadow:-3px 0 black, 3px 0 black, 0 -3px black, 0 3px black;white-space:break-spaces;width:9em}
+coin {font-size:64px;height:1em;width:1em;background-image:url(./src/coin-100.png);top:45%;animation:coin infinite 800ms steps(1, end)}
+box {font-size:100px;height:1em;width:1em;background-image:url(./src/box.png);top:45%;animation:box infinite ease-in-out 1s}
+kart {position:absolute;left:0;right:0;margin:auto auto 0;top:0;bottom:250px;display:block;font-size:33px;width:1em;height:1em;z-index:2;transform:scale(3) translateZ(10px)}
+kart player {background-image:url(./src/player-mario.png);display:block;width:1em;height:1em;background-position:-1em 0em;background-size:1200%}
+player.luigi {background-image:url(./src/player-luigi.png)}
+player.princess {background-image:url(./src/player-princess.png)}
+player.toad {background-image:url(./src/player-toad.png)}
+player.yoshi {background-image:url(./src/player-yoshi.png)}
+player.bowser {background-image:url(./src/player-bowser.png)}
+player.donkeykong {background-image:url(./src/player-donkeykong.png)}
+player.koopatroopa {background-image:url(./src/player-koopatroopa.png)}
+kart:before {content:"";display:inline-block;position:absolute;height:10px;width:1em;left:0;right:0;margin:auto;background:#262626;filter:blur(2px);border-radius:100%;bottom:0px;z-index:-1}
+kart.jump player {animation:jump 500ms forwards;animation-timing-function:cubic-bezier(0.42, 0, 0.49, 1.32)}
+kart.mirror mirror {transform:scaleX(-1);display:block}
+@keyframes box {
+    0% {margin-bottom:2px}
+    50% {margin-bottom:-2px}
+    100% {margin-bottom:2px}
+}
+@keyframes coin {
+    0% {background-position-x:0em}
+    20% {background-position-x:1em}
+    40% {background-position-x:2em}
+    60% {background-position-x:4em}
+    80% {background-position-x:5em}
+}
+@keyframes jump {
+    0% {transform:translateY(0px)}
+    50% {transform:translateY(-15px)}
+    100% {transform:translateY(0px)}
+}
+.strobe {animation:strobe 300ms 5 forwards steps(1,end)}
+@keyframes strobe {
+    0% {opacity:1}
+    50% {opacity:0}
+    100% {opacity:1}
+}
+.objet {display:block;background-size:cover;bottom:0;left:500%;right:0;top:auto;position:absolute;z-index:3;
+    /*transition:left 50ms, bottom 50ms, transform 50ms*/
+}
+
+/*.objet {display:block;background-size:cover;bottom:0;left:500%;right:0;top:auto;position:absolute;z-index:3;transform:translate(-50%, 50%) scale(0.19682);transition:left .1s, bottom .1s, transform .1s;background-size:auto 50%;background-position:top;background-repeat:no-repeat}
+*/
+#info {bottom:20px;position:absolute;right:20px;white-space:break-spaces;text-align:end}
+#rang {background-image:url(./src/rang.png);bottom:20px;left:20px;position:absolute;height:1em;width:1em;font-size:134px;transform:scale(0.9)}
+body.tv {max-width:160vh;margin:auto;outline:25vw solid black}
+body.load * {transition:none!important}
+body.dev .objet:after {background-color:red;content:"";display:block;position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;font-size:5px;height:1em;width:1em}
+.resolution-fix {background:black;position:fixed;left:0;right:0;top:0;bottom:0;z-index:999999;color:white;font-size:3rem;display:flex;align-items:center;justify-content:center}
+@media screen and (min-height:640px) and (min-width:640px ) {
+    .resolution-fix {display:none}
+}
+#pause {position:fixed;top:0;bottom:0;left:0;right:0;z-index:9999999;background:rgba(0,0,0,0.40);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);display:none;cursor:pointer}
+.pause-menu {display:flex;flex-direction:column;align-items:center;padding:1rem 2rem;border:4px solid #c2c2c2;border-right-color:#656565;border-bottom-color:#656565;background:#8f8f8f;outline:4px solid #000000;color:white}
+.pause-menu span {font-size:1.5rem;padding:0.3em 0.8em;margin:0.4em;border:4px solid #5187dd;border-right-color:#012055;border-bottom-color:#012055;background:#1a68be;outline:4px solid black}
+.pause-menu h3 {font-weight:normal;font-size:1.5rem;margin:0.5em 0 1em}
+.pause-menu span:hover {border:4px solid #2b589f;border-right-color:#8db6ff;border-bottom-color:#8db6ff;background:#1c7ae0}
+body.paused * {animation-play-state:paused}
+body.paused #pause {display:flex}
+ul.smoke {padding:0;margin:0 22%;top:-5px;list-style:none;position:relative}
+ul.smoke li {display:flex;position:absolute;opacity:0.5;width:100%;top:0;left:0;animation:fade-out 500ms forwards}
+ul.smoke li:before, ul.smoke li:after {content:"";background-image:url(./src/smoke-2.png);width:1em;height:1em;font-size:25px;background-position-x:0;display:block;background-size:cover;position:absolute;top:0;transform:translate(-50%,-50%)}
+ul.smoke li.r:before, ul.smoke li.r:after {background-position-x:1em}
+ul.smoke li:after {left:100%}
+@keyframes fade-out {
+    from {opacity:1}
+    to {opacity:0}
+}
+body:after {content:"";position:fixed;pointer-events:none;background:black;left:0;right:0;top:0;bottom:0;z-index:9999999999;animation:fade-out 2s forwards}
+body.load:after {animation:none}
+@keyframes fade-out {
+    from {opacity:1}
+    to {opacity:0}
+}
+pipe {
+    font-size: 100px;
+    height: 2em;
+    width: 1em;
+    background-image: url(./src/pipe.png);
+    top: 45%;
+}
+tree {
+    font-size: 300px;
+    height: 2em;
+    width: 1em;
+    background-image: url(./src/tree.png);
+    top: 45%;
+}
+#lap {
+    color: white;
+    right: 1.5em;
+    top: 30px;
+    position: absolute;
+    font-size: 3rem;
+    text-shadow: -3px 0 black, 3px 0 black, 0 -3px black, 0 3px black;
+    white-space: break-spaces;
+    /* width: 9em; */
+}
+#screen .hide{
+    display: none;
+}
+grap {
+    display: block;
+    position: absolute;
+    background-image: url(./src/lakitu-grap.png);
+    width: 1em;
+    height: 1em;
+    background-size: cover;
+    top: 50%;
+    left: 0;
+    transform: translate(-48%,12%);
+    background-position-x: 4em;
+}
+lakitu {
+    background-image: url(./src/lakitu.png);
+    font-size: 10vh;
+    width: 1em;
+    height: 2em;
+    display: block;
+    position: absolute;
+    top: 40%;
+    background-size: cover;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index: 4;
+    transition: transform 1s 1s;
+    transform: translate(-70vw,0);
+}
+lakitu.show{
+    transition: transform 1s;
+    transform: translate(-10vw,0);
+    animation: lakitu 600ms alternate infinite steps(1,end);
+}
+lakitu.started{
+    animation: lakitu 600ms alternate infinite steps(1,end), lakituStarted 0.2s 3.8s forwards steps(1,end)
+}
+@keyframes lakitu {
+    0%{
+        background-position-x: 0;
+    }
+    33%{
+        background-position-x: -1em;
+    }
+    70%{
+        background-position-x: -2em;
+    }
+}
+@keyframes lakituStarted {
+    from{
+        background-position-x: -3em;
+    }
+    to{
+        background-position-x: -4em;
+    }
+}
+lakitu.lap grap{
+    background-position-x: -1em;
+}
+lakitu.lap grap:before {
+    content: "";
+    background-image: url(./src/lakitu-lap.png);
+    width: 1em;
+    height: 1em;
+    display: block;
+    background-size: 700%;
+    font-size: 0.7em;
+    margin: 44% 17%;
+}
+lakitu.lap grap:after {
+    content: "";
+    background-image: url(./src/lakitu-lap.png);
+    width: 1em;
+    height: 1em;
+    background-size: 700%;
+    font-size: 0.7em;
+    margin: 44% 17%;
+    display: block;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+}
+grap.l5-5:before,grap.l4-5:before ,grap.l3-5:before ,grap.l2-5:before {background-position-x: -3em}
+grap.l4-4:before ,grap.l3-4:before ,grap.l2-4:before {background-position-x: -2em}
+grap.l3-3:before ,grap.l2-3:before {background-position-x: -1em}
+grap.l2-5:after ,grap.l2-4:after ,grap.l2-3:after {visibility: visible!important;background-position-x: -6em}
+grap.l3-5:after ,grap.l3-4:after{visibility: visible!important;background-position-x: -5em}
+grap.l2-3:after{visibility: visible!important;background-position-x: -4em}
+lakitu.start grap,lakitu.started grap{
+    background-position-x: 2em;
+}
+lakitu.start grap:before,lakitu.started grap:before {
+    background-image: url(./src/lakitu-start.png);
+    content: "";
+    display: block;
+    height: 1em;
+    width: 1em;
+    font-size: 0.75em;
+    margin: 43% 12%;
+    background-size: cover;
+    background-position-x: 0em;
+}
+lakitu.started grap:before {
+    animation: start-anim 4s steps(1,end) forwards;
+}
+@keyframes start-anim {
+    0%{background-position-x: 0em;}
+    25%{background-position-x: -1em;}
+    50%{background-position-x: -2em;}
+    75%{background-position-x: -3em;}
+    100%{background-position-x: -4em;}
+}
+@keyframes start-anim {
+    0%{background-position-x: 0em;}
+    25%{background-position-x: -1em;}
+    50%{background-position-x: -2em;}
+    75%{background-position-x: -3em;}
+    100%{background-position-x: -4em;}
+}
+lakitu.back grap{
+    background-position-x: -3em;
+}
+lakitu.back grap:before {
+    background-image: url(./src/lakitu-back.png);
+    content: "";
+    display: block;
+    height: 1em;
+    width: 1em;
+    font-size: 0.52em;
+    margin: 43% 23%;
+    background-size: 1000%;
+    background-position-x: 0em;
+    animation: back-anim 500ms steps(1,end) alternate infinite;
+}
+@keyframes back-anim {
+    0%{background-position-x: 0em;}
+    11%{background-position-x: -1em;}
+    22%{background-position-x: -2em;}
+    33%{background-position-x: -3em;}
+    44%{background-position-x: -4em;}
+    55%{background-position-x: -5em;}
+    66%{background-position-x: -6em;}
+    77%{background-position-x: -7em;}
+    88%{background-position-x: -8em;}
+    99%{background-position-x: -9em;}
+}
+</style></head>
+<body class="tv load">
+<div id="game"><coin class="objet" data-x="-194.33599999999998" data-y="-374.14599999999996" data-size="1" ang="0.06979952363083063" dist="525.43690900644" style="z-index: 2; bottom: 567.789px; left: 59.9535%; transform: translate(-50%, 50%) scale(0.107369);"></coin><coin class="objet" data-x="-182.61700000000005" data-y="-365.3660000000001" data-size="1" ang="0.0633441342117665" dist="511.53003088297015" style="z-index: 2; bottom: 566.948px; left: 59.0458%; transform: translate(-50%, 50%) scale(0.110174);"></coin><coin class="objet" data-x="-171.875" data-y="-356.58500000000004" data-size="1" ang="0.05629419329612328" dist="498.65745445607536" style="z-index: 2; bottom: 566.118px; left: 58.0527%; transform: translate(-50%, 50%) scale(0.112941);"></coin><coin class="objet" data-x="-165.03900000000002" data-y="-345.85400000000004" data-size="1" ang="0.04531337460846079" dist="490.2834413055067" style="z-index: 2; bottom: 565.488px; left: 56.5024%; transform: translate(-50%, 50%) scale(0.115039);"></coin><coin class="objet" data-x="99.60900000000002" data-y="-103.902" data-size="1" ang="-0.37656082969393956" dist="252.33907268425406" style="z-index: 2; bottom: 530.785px; left: -8.64596%; transform: translate(-50%, 50%) scale(0.230717);"></coin><coin class="objet" data-x="113.28099999999999" data-y="-110.732" data-size="1" ang="-0.3759538994433001" dist="236.76004211066723" style="z-index: 2; bottom: 526.989px; left: -8.4557%; transform: translate(-50%, 50%) scale(0.24337);"></coin><coin class="objet" data-x="148.43800000000002" data-y="-155.61000000000007" data-size="1" ang="-0.30429677284356366" dist="184.14870061920098" style="z-index: 2; bottom: 516.908px; left: 5.79677%; transform: translate(-50%, 50%) scale(0.276973);"></coin><coin class="objet" data-x="166.01599999999996" data-y="-162.43899999999996" data-size="1" ang="-0.3020722123080246" dist="164.9182370584759" style="z-index: 2; bottom: 509.521px; left: 6.27931%; transform: translate(-50%, 50%) scale(0.301596);"></coin><coin class="objet" data-x="238.281" data-y="-140" data-size="1" ang="-0.48797126617358894" dist="122.30201284765792" style="z-index: 2; bottom: 446.922px; left: -38.1495%; transform: translate(-50%, 50%) scale(0.510259);"></coin><coin class="objet" data-x="254.88299999999998" data-y="-147.80500000000004" data-size="1" ang="-0.5049332052862768" dist="107.27337881554905" style="z-index: 2; bottom: 422.893px; left: -43.8054%; transform: translate(-50%, 50%) scale(0.590358);"></coin><coin class="objet" data-x="395.50800000000004" data-y="316.585" data-size="1" style="z-index: 4; bottom: -5000px;"></coin><coin class="objet" data-x="388.67199999999997" data-y="343.902" data-size="1" style="z-index: 4; bottom: -5000px;"></coin><coin class="objet" data-x="377.93" data-y="364.39" data-size="1" style="z-index: 4; bottom: -5000px;"></coin><coin class="objet" data-x="44.92199999999997" data-y="303.902" data-size="1" style="z-index: 2;"></coin><coin class="objet" data-x="94.72700000000003" data-y="329.26800000000003" data-size="1" style="z-index: 2;"></coin><coin class="objet" data-x="35.15599999999999" data-y="345.854" data-size="1" style="z-index: 2;"></coin><coin class="objet" data-x="82.03099999999999" data-y="369.26800000000003" data-size="1" style="z-index: 2;"></coin><coin class="objet" data-x="67.38300000000002" data-y="339.024" data-size="1" style="z-index: 2;"></coin><box class="objet" data-x="-145.50799999999995" data-y="-227.80500000000004" data-size="1" ang="-0.09500127169547376" dist="458.2272396364634" style="z-index: 2; bottom: 563.776px; left: 36.5527%; transform: translate(-50%, 50%) scale(0.120747);"></box><box class="objet" data-x="-116.21099999999998" data-y="-179.024" data-size="1" ang="-0.15877852911886678" dist="432.9646075138082" style="z-index: 2; bottom: 562.05px; left: 27.6774%; transform: translate(-50%, 50%) scale(0.126501);"></box><box class="objet" data-x="395.50800000000004" data-y="53.171000000000035" data-size="1" style="z-index: 4; bottom: -5000px;"></box><box class="objet" data-x="449.2188" data-y="55.122" data-size="1" style="z-index: 4; bottom: -5000px;"></box><box class="objet" data-x="424.80469999999997" data-y="84.39" data-size="1" style="z-index: 4; bottom: -5000px;"></box><box class="objet" data-x="399.414" data-y="117.56100000000004" data-size="1" style="z-index: 4; bottom: -5000px;"></box><box class="objet" data-x="450.19530000000003" data-y="116.58499999999997" data-size="1" style="z-index: 4; bottom: -5000px;"></box><pipe class="objet" data-x="-367.188" data-y="101.95099999999996" data-size="1" ang="-0.3627491006523586" dist="759.2664002400213" style="z-index: 2; bottom: 574.78px; left: -6.40256%; transform: translate(-50%, 50%) scale(0.0840669);"></pipe><tree class="objet" data-x="-188.47700000000003" data-y="110.732" data-size="1" ang="-0.4437029395658344" dist="609.2590044503205" style="z-index: 2; bottom: 565.471px; left: -26.2772%; transform: translate(-50%, 50%) scale(0.115098);"></tree>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <mapr>
+        <map style="transform: rotateZ(261.709deg) translate(313.129em, -236.506em); background-image: url(&quot;./src/map-1c.png&quot;);">
+        </map>
+    </mapr>
+
+    <kart>
+        <mirror>
+            <player class="mario" style="background-position: 0em -1em;"></player>
+        </mirror>
+        <ul class="smoke">
+        </ul>
+    </kart>
+    <lakitu class="">
+        <grap></grap>
+    </lakitu>
+</div>
+<div id="screen">
+    <div class="select-item">
+        <item></item>
+    </div>
+    <div id="timer" _msttexthash="123253" _msthash="1">time    <span>0:00:000</span></div>
+    <div id="lap" _msttexthash="54067" _msthash="2"><span _istranslated="1">lap 1/3</span></div>
+    <div id="rang"></div>
+    <div id="info" _msttexthash="9613968" _msthash="3">POSX: 313.1286202950149
+POS: -236.50633533170844
+Rotated: 261.7090854985952
+speed: 0
+pieces: 0
+drift: 0
+soil: road
+lap: 1
+lap step: 0
+Anima tower: 0</div>
+</div>
+<div id="pause" _msthidden="4">
+    <div class="pause-menu" _msthidden="4">
+        <h3 _msttexthash="63362" _msthidden="1" _msthash="4">pause</h3>
+        <span onclick="game.pause(false)" _msttexthash="137748" _msthidden="1" _msthash="5">reprendre</span>
+        <span onclick="game.recommencer()" _msttexthash="182078" _msthidden="1" _msthash="6">recommencer</span>
+        <span onclick="game.quitter()" _msttexthash="101426" _msthidden="1" _msthash="7">quitter</span>
+    </div>
+</div>
+<div class="resolution-fix" _msttexthash="291460" _msthash="8">screen too small..</div>
+<script type="text/htmlpreview" src="./src/js/script.js"></script>
+
+
+<script>let devmod=true,
+    firstInteract=false,
+    mapName="map-1",
+    info="",
+    contextCanvas = "",
+    mapMask = new Image(),
+    toggleMusic=-1,
+    contextAudio = new AudioContext(),
+    TimeStartGame=Date.now(),
+    listKeyPressed=[],
+    onPause=false,
+    themeMusic=new Audio('./src/audio/music-map1.ogg');
+    themeMusic.loop=true;
+    themeMusic.volume=0.15
+    mapMask.crossOrigin = "Anonymous";
+
+mapMask.onload = () => {
+    let canvas = document.createElement('canvas');
+    contextCanvas=canvas.getContext('2d')
+    canvas.width=mapMask.width;
+    canvas.height=mapMask.height;
+    contextCanvas.drawImage(mapMask, 0, 0);
+
+}
+mapMask.src = "./src/map-1-mask.png";
+document.getElementsByTagName('map')[0].style.backgroundImage='url("./src/'+mapName+'c.png")'
+
+/*function loadSample(url) {
+    return fetch(url)
+        .then(response => response.arrayBuffer())
+        .then(buffer => contextAudio.decodeAudioData(buffer));
+}
+
+function playSample(sample, rate=0.1) {
+    const source = contextAudio.createBufferSource();
+    source.buffer = sample;
+    source.playbackRate.value = rate;
+    source.loop=true;
+    source.connect(contextAudio.destination);
+    source.start(0);
+    return source;
+}*/
+
+function updateKey(){
+    player.pressTurn=0;
+    player.pressAccelerate=0;
+    if(listKeyPressed['Enter']) player.endRefresh();
+    if(listKeyPressed['s']||listKeyPressed['ArrowDown']) player.pressAccelerate=-1;
+    if(listKeyPressed['z']||listKeyPressed['ArrowUp']) player.pressAccelerate=1;
+    if(listKeyPressed['q']||listKeyPressed['ArrowLeft']) player.pressTurn=1;
+    if(listKeyPressed['d']||listKeyPressed['ArrowRight']) player.pressTurn=-1;
+    if(player.onJump && !player.drift && listKeyPressed[' ']){
+        player.drift=player.pressTurn;
+    }
+}
+document.addEventListener('keydown',function(e){
+    if(game.playable){
+        switch (e.key){
+            case "w":
+                localStorage.setItem("rotate",player.rotate.toString());
+                localStorage.setItem("posx",player.posx.toString());
+                localStorage.setItem("posy",player.posy.toString());
+                break;
+            case "a":
+                player.statechange=0;
+                break;
+            case "d":
+            case "ArrowRight":
+                listKeyPressed["q"]=0;
+                listKeyPressed["ArrowLeft"]=0;
+                break;
+            case "q":
+            case "ArrowLeft":
+                listKeyPressed["ArrowRight"]=0;
+                listKeyPressed["d"]=0;
+                break;
+            case "z":
+            case "ArrowUp":
+                listKeyPressed["ArrowDown"]=0;
+                listKeyPressed["s"]=0;
+                break;
+            case "s":
+            case "ArrowDown":
+                listKeyPressed["ArrowUp"]=0;
+                listKeyPressed["z"]=0;
+                break;
+            case " ":
+                if(!listKeyPressed[' ']){
+                    let kart=document.querySelector("kart");
+                    if(!player.onJump){
+                        player.onJump=true;
+                        player.drift=player.pressTurn;
+                        kart.classList.remove("jump");
+                        kart.clientHeight;
+                        kart.classList.add("jump");
+                        setTimeout(()=>{
+                            player.onJump=false;
+                            kart.classList.remove("jump");
+                        },500)
+                    }
+                }
+                break;
+            case "e":
+                if(toggleMusic){
+                    toggleMusic=0;
+                    themeMusic=new Audio('./src/audio/music-map1.ogg');
+                    //kartEngine.volume=.2
+                    //kartEngine.loop=true;
+                    themeMusic.play();
+                    //kartEngine.play();
+                    themeMusic.volume=0.05
+                }else{
+                    toggleMusic=1
+                    themeMusic.pause();
+                }
+                break;
+        }
+        listKeyPressed[e.key]=1;
+        updateKey();
+    }
+})
+window.addEventListener('blur',function(e){
+    if(toggleMusic===0){
+        toggleMusic=1
+        themeMusic.pause();
+    }
+
+})
+window.addEventListener('focus',function(e){
+    if(toggleMusic===1) {
+        toggleMusic = 0
+        themeMusic.play();
+    }
+})
+document.addEventListener('keyup',function(e){
+    if(game.playable) {
+        if (e.key === " ") {
+            player.drift = 0;
+        }
+        if (e.key === "Escape") {
+            onPause = !onPause;
+            game.pause(onPause);
+        }
+        listKeyPressed[e.key] = 0;
+        updateKey();
+    }
+})
+
+class game {
+    static playable=false;
+    static initGame(){
+        screen.updateShowing();
+        game.startGame();
+    }
+    static enablePlay(playable=true){
+        game.playable=playable;
+    }
+    static startGame(){
+        game.lakituStart();
+        game.lakituShow();
+        setTimeout(()=>{
+            game.lakituStarted();
+            game.startBip();
+            setTimeout(()=>{
+                game.enablePlay()
+                toggleMusic=0;
+                themeMusic.play();
+                game.lakituHide();
+            },4000)
+        },1500)
+    }
+    static startBip(count=0){
+        setTimeout(()=>{
+            if(count<3){
+                game.bip()
+                game.startBip(count+1)
+            }
+            else{
+                game.bip(true)
+            }
+        },1000)
+    }
+    static bip(final=false){
+        if(final){
+            music.playSound("start-race-bip2",0.1)
+        }else{
+            music.playSound("start-race-bip1",0.15)
+        }
+    }
+    static lakituStart(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.value="start";
+    }
+    static lakituStarted(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.value="started show";
+    }
+    static lakituGrap(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.value="grap";
+    }
+    static lakituBack(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.value="back";
+    }
+    static lakituLap(lap=2,max=2){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.value="lap";
+        lakitu.querySelector("grap").classList.value="l"+lap+"-"+max;
+    }
+    static lakituShow(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.add("show")
+    }
+    static lakituHide(){
+        let lakitu=document.querySelector("lakitu")
+        lakitu.classList.remove("show")
+    }
+    static recommencer(){
+        location="https://htmlpreview.github.io/?https://github.com/Spishous/Mario-Kart-html/main/demo/race.html";
+    }
+
+    static quitter(){
+        location="https://htmlpreview.github.io/?https://github.com/Spishous/Mario-Kart-html/main/demo/main.html";
+    }
+
+    static pause(pause=onPause){
+        onPause=pause;
+        if(pause){
+            game.playable=false;
+            toggleMusic=1
+            themeMusic.pause();
+            TimeStartGame=Date.now()-TimeStartGame;
+            document.body.classList.add('paused')
+            player.pause();
+            music.playSound("menu1",0.5)
+        }else{
+            if(document.body.classList.contains('paused')){
+                game.playable=true;
+                toggleMusic=0;
+                themeMusic.play();
+                TimeStartGame=Date.now()-TimeStartGame;
+                document.body.classList.remove('paused')
+                player.resume();
+                music.playSound("menu2",0.5)
+            }
+        }
+    }
+}
+
+class screen{
+    static enableTime=false;
+    static enableLap=true;
+    static elLap=document.querySelector("#screen #lap span");
+    static elTime=document.querySelector("#screen #timer span");
+    static updateShowing(){
+        if(!screen.elTime.parentNode.classList.contains("hide") && !screen.enableTime)
+            screen.elTime.parentElement.classList.add("hide")
+        if(screen.elTime.parentElement.classList.contains("hide") && screen.enableTime)
+            screen.elTime.parentElement.classList.remove("hide")
+        if(!screen.elLap.parentElement.classList.contains("hide") && !screen.enableLap)
+            screen.elLap.parentElement.classList.add("hide")
+        if(screen.elLap.parentElement.classList.contains("hide") && screen.enableLap)
+            screen.elLap.parentElement.classList.remove("hide")
+    }
+    static setTime(){
+        if(!screen.enableTime) return;
+        let now=Date.now()-TimeStartGame;
+        let ms=now.toString().slice(-3);
+        let sec=('0' + Math.floor(now/1000)%60).slice(-2);
+        let min= Math.floor(now/60000);
+        screen.elTime.innerHTML=min+":"+sec+":"+ms
+    }
+    static lap(player){
+        if(!screen.enableLap) return;
+        if(screen.elLap){
+            screen.elLap.innerText=player.lap+"/"+map.nbLap;
+        }
+    }
+}
+
+class map{
+    static mapName="map-1";
+    static elMap=null;
+    static mapLoaded=false;
+    static lapList=[];
+    static nbLap=3;
+    static loadMapObj(){
+        map.elMap=document.querySelector("map");
+        map.readJsonFile(map.mapName,(data)=>{
+            map.createObj(data.objet)
+            map.lapList=data.lap
+            map.mapLoaded=true;
+        })
+    }
+    static createObj(dataJson){
+        let elGame=document.getElementById("game"),
+            mapW=-map.elMap.clientWidth/100,
+            mapH=-map.elMap.clientHeight/100;
+        for(let i=0,l=dataJson.length;i<l;i++){
+            let newObj=document.createElement(dataJson[i].name);
+            newObj.classList.add("objet");
+            newObj.setAttribute("data-x",(dataJson[i].x-50)*mapW);
+            newObj.setAttribute("data-y",(dataJson[i].y-50)*mapH);
+            newObj.setAttribute("data-size",1);
+            elGame.insertAdjacentElement("afterbegin",newObj);
+        }
+    }
+    static readJsonFile(fileName, callback) {
+        var rawFile = new XMLHttpRequest();
+        rawFile.overrideMimeType("application/json");
+        rawFile.open("GET", "./src/"+fileName+".json", true);
+        rawFile.onreadystatechange = function() {
+            if (rawFile.readyState === 4 && rawFile.status == "200") {
+                callback(JSON.parse(rawFile.responseText));
+            }
+        }
+        rawFile.send(null);
+    }
+    static removeAllObj(){
+        document.querySelectorAll("coin").forEach(el=>{
+            el.remove()
+        })
+        document.querySelectorAll("box").forEach(el=>{
+            el.remove()
+        })
+    }
+}
+map.removeAllObj();
+map.loadMapObj();
+class music {
+    static listPlayer={};
+    static playSound(name, volume, rate = 1) {
+        if(!music.listPlayer[name]){
+            music.listPlayer[name]=new Audio('./src/audio/' + name + '.ogg');
+        }else{
+            if(music.listPlayer[name].played){
+                let audio = new Audio('./src/audio/' + name + '.ogg');
+                audio.playbackRate = rate;
+                audio.volume = volume
+                audio.play();
+                return;
+            }
+        }
+        music.listPlayer[name].playbackRate = rate;
+        music.listPlayer[name].volume = volume
+        music.listPlayer[name].play();
+    }
+}
+
+class bloc{
+    static isBloc(color){
+        //return false;
+        return color === "#f80000"// || color === "#00a800";
+    }
+    static DataToHex(data){
+        return this.rgbToHex(data[0],data[1],data[2])
+    }
+    static rgbToHex(r, g, b) {
+        return "#" + this.componentToHex(r) + this.componentToHex(g) + this.componentToHex(b);
+    }
+    static componentToHex(c) {
+        let hex = c.toString(16);
+        return hex.length === 1 ? "0" + hex : hex;
+    }
+    static getFloor(posx,posy){
+        let listType={
+            "#f80000":"wall",
+            "#00a800":"grass",
+            "#000000":"road",
+            "#d89820":"sand",
+            "#ffffff":"lap"
+        }
+        if(bloc.isCanvasSet()){
+            let pickx=Math.round((1000-(posx+500))*1.024),
+                picky=Math.round((1000-(posy+500))*1.025),
+                current=bloc.DataToHex(contextCanvas.getImageData(pickx,picky, 1, 1).data);
+            return listType[current]??"unknown floor";
+        }
+    }
+    static isCanvasSet(){
+        if(!contextCanvas){
+            return false;
+        }
+        return true;
+    }
+    static evalBump(posx,posy,speed){
+        if(bloc.isCanvasSet()){
+            let pickx=Math.round((1000-(posx+500))*1.024),
+                picky=Math.round((1000-(posy+500))*1.025),
+                //{data} = contextCanvas.getImageData(pickx,picky, 1, 1),
+                bumpx=0,
+                bumpy=0;
+            if(bloc.isBloc(bloc.DataToHex(contextCanvas.getImageData(pickx+speed,picky, 1, 1).data))) bumpx++;
+            if(bloc.isBloc(bloc.DataToHex(contextCanvas.getImageData(pickx-speed,picky, 1, 1).data))) bumpx--;
+            if(bloc.isBloc(bloc.DataToHex(contextCanvas.getImageData(pickx,picky+speed, 1, 1).data))) bumpy++;
+            if(bloc.isBloc(bloc.DataToHex(contextCanvas.getImageData(pickx,picky-speed, 1, 1).data))) bumpy--;
+            return {bumpX:bumpx,bumpY:bumpy};
+        }
+        return {bumpX:0,bumpY:0};
+    }
+}
+
+class kart{
+    dTime=Date.now();
+    fixLag=1;
+    floor="road";
+    changeItem=false;
+    engineSound=null;
+    rotate=parseFloat(localStorage.getItem("rotate")??0);
+    posx=parseFloat(localStorage.getItem("posx")??-398);
+    posy=parseFloat(localStorage.getItem("posy")??-68);
+    acceleration=0;
+    vitesse=0;
+    vMax=3;
+    pressTurn=0;
+    pressAccelerate=0;
+    turnAnim=0;
+    statechange=true;
+    pieces=0;
+    drift=false;
+    smoke=0;
+    onJump=false;
+    stepLap=0;
+    lap=1;
+    map=document.querySelector('map');
+    loopRefresh=null;
+    constructor(){
+        screen.lap(this);
+        document.querySelector("player").classList.add(localStorage.getItem("player"));
+        this.pause();
+        this.resume();
+    }
+    pause(){
+        this.endRefresh();
+    }
+    resume(){
+        this.dTime=Date.now();
+        this.loopRefresh=setInterval(() => {
+            this.fixLag=(Date.now()-this.dTime)/25;
+            this.dTime=Date.now();
+            /*if(0 && !this.engineSound && firstInteract){
+                this.engineSound=1
+                loadSample('./src/audio/engine3.ogg')
+                    .then(sample => {
+                        this.engineSound=playSample(sample)
+                        this.engineSound.playbackRate.value = 2;
+                    });
+            }*/
+            if(this.statechange || this.pressTurn || this.pressAccelerate){
+                this.statechange=1;
+                this.itemChangement()
+                this.refresh();
+                screen.setTime();
+                if(this.engineSound && this.engineSound!==1) this.engineSound.playbackRate.value=Math.abs(this.vitesse/5)+0.3;
+                if(devmod) {
+                    info="posx: "+this.posx+
+                        "\nposy: "+this.posy+
+                        "\nrotate: "+this.rotate+
+                        "\nvitesse: "+this.vitesse+
+                        "\npieces: "+this.pieces+
+                        "\ndrift: "+this.drift+
+                        "\nsol: "+this.floor+
+                        "\nlap: "+this.lap+
+                        "\nlap step: "+this.stepLap+
+                        "\nturn anim: "+this.turnAnim;
+                    if(info!==document.getElementById("info").innerHTML) document.getElementById("info").innerHTML=info;
+                }
+                if(contextCanvas && this.vitesse){
+                    let {bumpX,bumpY}=bloc.evalBump(this.posx,this.posy,this.vMax)
+                    if(bumpX || bumpY){
+                        if(Math.abs(this.acceleration)===this.vMax){
+                            music.playSound("bump",0.4)
+                        }
+                        this.posx+=bumpX*Math.abs(this.acceleration);
+                        this.posy+=bumpY*Math.abs(this.acceleration);
+                        this.acceleration=this.acceleration/1.2;
+                    }
+                }
+                this.statLap();
+                this.setObject();
+            }
+        },20);
+    }
+    statLap(){
+        if(this.stepLap>=0 && map.lapList.length){
+            let x=map.lapList[this.stepLap].x,
+                y=map.lapList[this.stepLap].y,
+                mapW=-map.elMap.clientWidth/100,
+                mapH=-map.elMap.clientHeight/100,
+                size=map.lapList[this.stepLap].size*(-mapW);
+            x=Math.abs(((x-50)*mapW)-this.posx);
+            y=Math.abs(((y-50)*mapH)-this.posy);
+            if(x<size && y<size){
+                this.stepLap++;
+                if(this.stepLap===map.lapList.length) this.stepLap=-1;
+            }
+        }else{
+            if(this.floor==="lap"){
+                player.lap++;
+                screen.lap(this);
+                this.stepLap=0;
+            }
+        }
+    }
+    itemChangement(){
+        if(this.changeItem) document.getElementsByTagName("item")[0].style.backgroundPositionX="-"+Math.floor(Math.random()*8.99)+"em";
+    }
+    interactObject(objet,that){
+        switch (objet.tagName){
+            case "COIN":
+                that.pieces++;
+                music.playSound("coin",0.5)
+                objet.remove();
+                break;
+            case "BOX":
+                if(!that.changeItem){
+                    that.changeItem=true;
+                    music.playSound("item-box2",0.15)
+                    setTimeout(()=>{
+                        that.changeItem=false;
+                        let item=document.getElementsByTagName("item")[0];
+                        item.classList.remove("strobe")
+                        item.clientHeight;
+                        item.classList.add("strobe")
+                    },4000)
+                }
+                objet.remove();
+                break;
+            case "PIPE":
+                if(this.vitesse>=2) music.playSound("bump",0.5)
+                that.Bump(parseInt(objet.dataset.x),parseInt(objet.dataset.y),8)
+                break;
+            case "TREE":
+                if(this.vitesse>=2) music.playSound("bump",0.5)
+                that.Bump(parseInt(objet.dataset.x),parseInt(objet.dataset.y),5)
+                break;
+        }
+    }
+    Bump(x1,y1,distance){
+        let a=Math.abs(this.acceleration)
+        if(Math.abs(this.posx-x1)<distance){
+            if(this.posx<x1){
+                this.posx-=a
+            }else{
+                this.posx+=a
+            }
+            this.vitesse=0;
+            this.acceleration=0;
+        }
+        if(Math.abs(this.posy-y1)<distance){
+            if(this.posy<y1){
+                this.posy-=a
+            }else{
+                this.posy+=a
+            }
+            this.vitesse=0;
+            this.acceleration=0;
+        }
+
+    }
+    setObject(){
+        let that=this;
+        let posxCam=that.posx-(Math.sin((that.rotate/180)*Math.PI) * 50)
+        let posyCam=that.posy-(Math.cos((that.rotate/180)*Math.PI) * 50)
+        let ratio=1000/document.body.clientWidth;
+        let rotate=that.rotate%360;
+        if(rotate<0) rotate+=360;
+        document.querySelectorAll(".objet").forEach(function(objet) {
+            let x=parseInt(objet.dataset.x);
+            let y=parseInt(objet.dataset.y);
+            let distance=kart.Distance(that.posx,that.posy,x,y);
+            if(distance<8){
+                that.interactObject(objet,that)
+            }
+            let angle=kart.Angle(that.posx,that.posy,x,y);
+            let angleCam=kart.Angle(posxCam,posyCam,x,y);
+            let distanceCam=kart.Distance(posxCam,posyCam,x,y);
+            let direction=kart.diffAngle(angle,rotate)
+            let directionCam=kart.diffAngle(angleCam,rotate)
+            let backAng=1-(Math.abs(direction)/90);
+            let backAng2=(directionCam/90);
+            if(Math.abs(direction)>90 && objet.style.zIndex!=="4"){
+                objet.style.zIndex="4";
+            }else{
+                if(Math.abs(direction)<90 && objet.style.zIndex!=="2"){
+                    objet.style.zIndex="2";
+                }
+            }
+            let bottom=600 - (19200 / ((distance*backAng) +57));
+            bottom+=(Math.abs(backAng2*1.4)*(600-bottom))*(backAng);
+            if(distance*backAng<-40 && bottom!==-5000){
+                bottom=-5000
+                objet.style.bottom=bottom+"px";
+                if(parseInt(objet.style.bottom)===bottom){
+                    return;
+                }
+            }
+            let left=((backAng2*distanceCam)*((600-bottom)/220))*(ratio*1.05);
+            if(left>100 || left<-100) return;
+            objet.setAttribute("ang",backAng2.toString())
+            objet.setAttribute("dist",distance.toString())
+            objet.style.bottom=bottom+"px";
+            objet.style.left=(left+50)+"%";
+            objet.style.transform="translate(-50%,50%) scale("+(600-bottom)/300+")";
+        });
+    }
+    refresh(){
+        if(this.pressAccelerate){
+            if(Math.abs(this.acceleration)!==this.vMax){
+                this.acceleration+=(this.pressAccelerate*0.2-Math.sign(this.acceleration)*0.1);
+                if(Math.abs(this.acceleration)>this.vMax) this.acceleration=this.vMax*Math.sign(this.acceleration);
+            }
+        }else{
+            this.acceleration-=(Math.sign(this.acceleration)*0.1);
+            if(Math.abs(this.acceleration)<0.09) this.acceleration=0;
+        }
+        this.setVector();
+        if(!this.vitesse){this.drift=0;this.turnAnim=0;}
+        if(this.drift && this.vitesse>0){
+            this.turnAnim=3;
+            this.turnAnim+=this.pressTurn*this.drift;
+            this.turnAnim*=this.drift;
+            this.rotate+=(this.drift*1.3+this.pressTurn*0.8)*this.fixLag;
+        }else{
+            if(this.turnAnim===4*this.pressTurn) this.turnAnim-=this.pressTurn;
+            if(this.pressTurn){
+                let r=Math.abs(this.vitesse/2);
+                if(0 && devmod) this.rotate+=(this.pressTurn*2)*this.fixLag;
+                else this.rotate+=(this.pressTurn*Math.log(r + 1)*1.3)*Math.sign(this.vitesse)*this.fixLag;//(Math.pow(Math.exp(1),-Math.pow(((r * 50 - 3) / 150),2))*Math.log(r + 1))*this.pressTurn*10;
+                if(Math.abs(this.turnAnim+this.pressTurn)<2) this.turnAnim+=this.pressTurn;
+            }else{
+                this.turnAnim-=Math.sign(this.turnAnim);
+            }
+        }
+        this.floor=bloc.getFloor(this.posx,this.posy)
+        this.setAnim();
+        let data="rotateZ("+this.rotate+"deg) translate("+this.posx+"em, "+this.posy+"em)"
+        if(this.map.style.transform!==data) this.map.style.transform=data;
+    }
+    setAnim(){
+        let kart=document.querySelector("kart");
+        let player=kart.querySelector("player");
+        let anim=0;
+        let spriteY="-1em",spriteX="0em";
+        if(this.vitesse<0 && !player.classList.contains("reverse")){
+            kart.classList.add("reverse")
+        }else{
+            if(kart.classList.contains("reverse")) kart.classList.remove("reverse");
+
+            if(this.drift>0 || (!this.drift && this.turnAnim>0)) kart.classList.add("mirror");
+            else kart.classList.remove("mirror");
+            if(this.turnAnim) anim=Math.abs(this.turnAnim);
+            spriteX="-"+anim+"em";
+            if(!this.vitesse&&this.turnAnim) spriteY="0em";
+            player.style.backgroundPositionX="-"+anim+"em";
+        }
+        if(player.style.backgroundPositionY!==spriteY) player.style.backgroundPositionY=spriteY
+        if(player.style.backgroundPositionX!==spriteX) player.style.backgroundPositionX=spriteX
+        let vectX=-(this.drift*1.5+this.pressTurn*2)*this.pressAccelerate;
+        let vectY=(this.acceleration)*this.fixLag;
+        document.querySelectorAll("ul.smoke li").forEach(el=>{
+            if(!el.classList.contains("fadeout")){
+                el.classList.add("fadeout")
+                setTimeout(()=>{
+                    el.remove()
+                },200)
+            }
+            el.style.left=(parseInt(el.style.left||0)+vectX)+"px";
+            let t=(parseInt(el.style.top||0)+vectY*1.8)
+            el.style.top=t+"px";
+            el.style.transform="scale("+(t/50+1)+")";
+            if(t<0) el.style.zIndex="-1";
+        })
+        if(!this.onJump){
+            if(this.floor==="sand" && this.vitesse && this.smoke<=0){
+                this.smoke=9;
+                document.querySelector('ul.smoke').insertAdjacentHTML("afterbegin","<li></li>")
+            }else{
+                if(this.drift&& this.smoke<=0){
+                    this.smoke=9;
+                    document.querySelector('ul.smoke').insertAdjacentHTML("afterbegin","<li class='r'></li>")
+                }
+            }
+        }
+
+        this.smoke-=Math.abs(this.vitesse);
+    }
+    setVector(){
+        this.vitesse=Math.min(this.acceleration,this.vMax);
+        let v=this.vitesse;
+        if(this.floor=="sand"){
+            this.vitesse=Math.min(this.acceleration/1.5,this.vMax/1.5);
+            v=this.vitesse/1.2
+        }
+        this.posx+=Math.sin(this.rotate*Math.PI/180)*(v*this.fixLag);
+        this.posy+=Math.cos(this.rotate*Math.PI/180)*(v*this.fixLag);
+    }
+    endRefresh(){
+        if(this.loopRefresh){
+            clearInterval(this.loopRefresh);
+        }
+
+    }
+    static Angle(x1,y1,x2,y2) {
+        let angle=Math.atan2(x1-x2,y1-y2);
+        angle*=180/Math.PI;
+        if(angle<0)angle+=360;
+        return angle;
+    }
+    static Distance(x1,y1,x2,y2){
+        return Math.sqrt(Math.pow(x1-x2,2)+Math.pow(y1-y2,2));
+    }
+    static diffAngle(ang1,ang2){
+        ang1=ang1%360;
+        ang2=(ang2+180)%360;
+        let diff=ang2-ang1;
+        if(diff>180) diff-=360;
+        if(diff<-180) diff+=360;
+        return diff;
+    }
+}
+let player=new kart();
+let firstClick=true;
+document.addEventListener("click",function(){
+    if(firstClick){
+        firstClick=false;
+        setTimeout(()=>{
+            game.initGame();
+            if(!firstInteract){
+                firstInteract=true;
+                music.playSound("start-race",0.2)
+            }
+            document.body.classList.remove("load");
+        },10)
+    }
+})
+</script></body></html>
