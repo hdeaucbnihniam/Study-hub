@@ -112,34 +112,6 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 <section class="utility-panel" id="devPanel"><h2>Developer Mode</h2><p>No games are currently in testing.</p></section>
 
 
-<section class="webhub" aria-label="NEXUS website tabs">
-  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 NEXUS EXPLORE</h2></div><span class="tagpill">EXPLORE TAB</span></div>
-  <div class="webtabs" role="tablist" aria-label="Gaming websites">
-    <button class="active" role="tab" aria-selected="true" onclick="loadSite('nowgg',this)">now.gg</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('xbox',this)">Xbox Cloud</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('geforce',this)">GeForce NOW</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('roblox',this)">Roblox</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('r6',this)">R6</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('bloxity',this)">Bloxity</button>
-    <button role="tab" aria-selected="false" onclick="loadSite('custom',this)">Custom Website</button>
-    <button role="tab" aria-selected="false" onclick="loadBrowserTab(this)">🔎 EXPLORE</button>
-  </div>
-  <div id="gameSearchPanel" style="display:none"></div>
-  <div id="webContentPanel">
-  <div class="webframe-wrap"><iframe id="siteFrame" title="Selected gaming website" src="https://now.gg/" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="browserFrameHost" style="display:none"></div></div>
-  <div class="webhub-tools"><a id="openSite" href="https://now.gg/" target="_blank" rel="noopener noreferrer">OPEN THIS SITE IN NEW TAB ↗</a><input id="customSite" type="url" inputmode="url" placeholder="https://example.com" aria-label="Custom website address"><button type="button" onclick="loadCustomSite()">GO</button></div>
-  <div class="webhub-tools" id="browserTools" style="display:none">
-    <button type="button" onclick="browserBack()" title="Back">←</button>
-    <button type="button" onclick="browserReload()" title="Reload">↻</button>
-    <input id="browserAddress" type="text" inputmode="url" placeholder="Search the web or enter a website address" aria-label="Browser search or web address">
-    <button type="button" onclick="navigateBrowser()">GO</button>
-    <button type="button" onclick="newBrowserTab('https://www.google.com/')">＋ NEW TAB</button>
-    <a id="openBrowserPage" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">OPEN OUTSIDE ↗</a>
-  </div>
-  <div id="browserTabStrip" class="browser-tab-strip" style="display:none" role="tablist" aria-label="Open browser tabs"></div>
-  <p class="webhub-note" id="webNote">If the page appears blank or says it refused to connect, that website blocks being shown inside other websites. Use “Open this site in new tab” instead. NEXUS cannot bypass a site's security or sign-in rules.</p>
-  </div>
-</section>
 
 <section class="game-section" data-category="two"><h2>🕹️ 2D Games</h2><p class="section-desc">Platformers, adventures and side-scrolling action.</p><div class="cards">
 <article class="card"><div class="art rift">🍄⭐</div><span class="tagpill">2D PLATFORM ADVENTURE</span><h2>RIFT RUNNER</h2><p>Run, jump, stomp enemies, collect coins and explore colorful levels with grassy hills, brick platforms, question blocks and pipes.</p><button class="btn" onclick="startRift()">PLAY HERE</button></article>

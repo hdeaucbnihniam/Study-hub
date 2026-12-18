@@ -128,8 +128,8 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 <section class="utility-panel" id="devPanel"><h2>Developer Mode</h2><p>No games are currently in testing.</p></section>
 
 
-<section class="webhub" aria-label="NEXUS website tabs">
-  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 NEXUS EXPLORE</h2></div><span class="tagpill">EXPLORE TAB</span></div>
+<section class="webhub" aria-label="Explore browser tabs">
+  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 EXPLORE</h2></div><span class="tagpill">EXPLORE TAB</span></div>
   <div class="webtabs" role="tablist" aria-label="Gaming websites">
     <button class="active" role="tab" aria-selected="true" onclick="loadSite('nowgg',this)">now.gg</button>
     <button role="tab" aria-selected="false" onclick="loadSite('xbox',this)">Xbox Cloud</button>
@@ -481,4 +481,6 @@ function openIoGameInSafari(){const url=document.getElementById('ioGameExternal'
 function toggleIoGameExpand(){const panel=document.getElementById('ioGamePlayer');const button=panel.querySelector('.io-game-actions button');const expanded=panel.classList.toggle('mobile-expanded');if(button)button.textContent=expanded?'⤢ EXIT EXPANDED VIEW':'⛶ EXPAND VIEW';if(expanded){document.body.style.overflow='hidden';}else{document.body.style.overflow='';}}
 function closeIoGame(){const panel=document.getElementById('ioGamePlayer');const frame=document.getElementById('ioGameFrame');frame.src='about:blank';panel.classList.remove('open','mobile-expanded');document.body.style.overflow='';const button=panel.querySelector('.io-game-actions button');if(button)button.textContent='⛶ EXPAND VIEW';}
 if(document.getElementById('gameSearch')) filterGames();
+// The standalone Explore page opens directly on its Explore browser tab.
+if(location.pathname.toLowerCase().endsWith('explore.html')){const exploreTab=[...document.querySelectorAll('.webtabs button')].find(b=>b.textContent.includes('EXPLORE'));if(exploreTab)loadBrowserTab(exploreTab); }
 </script></body></html>
