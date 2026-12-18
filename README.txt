@@ -1,0 +1,12 @@
+NEXUS LEARNING — INSTANT PLAY TAB UPDATE
+
+Upload index.html, explore.html, play.html and README.txt together into the same GitHub Pages folder, replacing the older versions.
+
+Every game card that uses PLAY / playIoGame now opens a separate play.html page in a new browser tab. The new page is a minimal NEXUS Instant Play view with the game title, large game frame, BACK TO GAMES, OPEN GAME OUTSIDE, and CLOSE GAME. It does not show the game library, browser tabs, address bar, search, or unrelated site content.
+
+Fortzone, Bloxd.io, Bloxity.io and BuildRoyale.io launch into the same dedicated NEXUS Instant Play page. The separate Explore browser page remains available and unchanged.
+
+Some game publishers block iframe embedding or require their own sign-in/app. NEXUS cannot override those website security restrictions. OPEN GAME OUTSIDE is provided as a fallback. This update does not bypass school or network filtering.
+
+
+LAUNCHER FIX: The Instant Play launcher now creates a direct temporary target=_blank link to play.html (with the game URL/title in the query string), instead of using window.open with noopener/noreferrer window features. This improves compatibility with Safari/mobile popup handling. If the browser or device blocks new tabs, allow pop-ups for your NEXUS site.
