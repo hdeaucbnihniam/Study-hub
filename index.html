@@ -113,15 +113,16 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 
 
 <section class="webhub" aria-label="NEXUS website tabs">
-  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 NEXUS Web Tabs</h2></div><span class="tagpill">IN-SITE WEB VIEW</span></div>
+  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 NEXUS EXPLORE</h2></div><span class="tagpill">EXPLORE TAB</span></div>
   <div class="webtabs" role="tablist" aria-label="Gaming websites">
     <button class="active" role="tab" aria-selected="true" onclick="loadSite('nowgg',this)">now.gg</button>
     <button role="tab" aria-selected="false" onclick="loadSite('xbox',this)">Xbox Cloud</button>
     <button role="tab" aria-selected="false" onclick="loadSite('geforce',this)">GeForce NOW</button>
     <button role="tab" aria-selected="false" onclick="loadSite('roblox',this)">Roblox</button>
+    <button role="tab" aria-selected="false" onclick="loadSite('r6',this)">R6</button>
     <button role="tab" aria-selected="false" onclick="loadSite('bloxity',this)">Bloxity</button>
     <button role="tab" aria-selected="false" onclick="loadSite('custom',this)">Custom Website</button>
-    <button role="tab" aria-selected="false" onclick="loadBrowserTab(this)">🌐 Browser</button>
+    <button role="tab" aria-selected="false" onclick="loadBrowserTab(this)">🔎 EXPLORE</button>
   </div>
   <div id="gameSearchPanel" style="display:none"></div>
   <div id="webContentPanel">
@@ -231,7 +232,7 @@ footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
 <div id="gameModal"><div class="gamebox"><div class="gamehead"><div><span class="tagpill" id="genre">GAME</span><h2 id="gameTitle">Game</h2><div class="hud" id="hud"></div></div><button class="btn secondary" onclick="quitGame()">EXIT GAME</button></div><div class="canvaswrap"><canvas id="screen" width="960" height="540"></canvas></div><div class="instructions" id="help"></div><div class="touch" id="touch"></div><div class="gameactions"><button class="btn secondary" onclick="restartCurrent()">RESTART</button><button class="btn secondary" onclick="pauseToggle()" id="pauseBtn">PAUSE</button></div></div></div>
 <div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="ovTitle">LEVEL COMPLETE</h2><p id="ovText"></p><div id="ovButtons"></div></div></div>
 <script>
-const siteChoices={nowgg:{name:'now.gg',url:'https://now.gg/',note:'now.gg homepage. Its official developer embed module is for approved game embeds and requires a whitelisted domain plus client/app credentials.'},bloxity:{name:'Bloxity',url:'https://bloxity.io/',note:'Trying to show the official Bloxity website inside NEXUS. If Bloxity blocks iframe embedding, use OPEN Bloxity IN NEW TAB below.'},xbox:{name:'Xbox Cloud Gaming',url:'https://www.xbox.com/play',note:'Xbox Cloud Gaming may refuse iframe display. It is officially playable in supported browsers by visiting xbox.com/play and signing in.'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/',note:'GeForce NOW may block iframe display or require its own sign-in flow. Open it in a new tab if needed.'},roblox:{name:'Roblox',url:'https://www.roblox.com/',note:'Roblox may block iframe display and may require its own login or app/player.'},custom:{name:'Custom Website',url:'',note:'Enter a website address below to open it in the NEXUS Browser.'}};
+const siteChoices={nowgg:{name:'now.gg',url:'https://now.gg/',note:'now.gg homepage. Its official developer embed module is for approved game embeds and requires a whitelisted domain plus client/app credentials.'},bloxity:{name:'Bloxity',url:'https://bloxity.io/',note:'Trying to show the official Bloxity website inside NEXUS. If Bloxity blocks iframe embedding, use OPEN Bloxity IN NEW TAB below.'},xbox:{name:'Xbox Cloud Gaming',url:'https://www.xbox.com/play',note:'Xbox Cloud Gaming may refuse iframe display. It is officially playable in supported browsers by visiting xbox.com/play and signing in.'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/',note:'GeForce NOW may block iframe display or require its own sign-in flow. Open it in a new tab if needed.'},roblox:{name:'Roblox',url:'https://www.roblox.com/',note:'Roblox may block iframe display and may require its own login or app/player.'},r6:{name:'R6',url:'https://chezburgar.github.io/R6/',note:'R6 opens the supplied R6 website inside the NEXUS Explore area when the site permits embedding.'},custom:{name:'Custom Website',url:'',note:'Enter a website address below to open it in the NEXUS Browser.'}};
 function loadSite(key,button){
   const choice=siteChoices[key];if(!choice)return;
   document.getElementById('gameSearchPanel').style.display='none';
