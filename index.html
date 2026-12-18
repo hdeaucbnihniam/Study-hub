@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS GAMES — Release 4</title>
+<style>
+:root{--bg:#080b16;--panel:#111a2e;--line:#2b3d60;--cyan:#5ce7ff;--pink:#ff58d6;--txt:#f3f6ff;--muted:#a5b2cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#1b3159 0,#080b16 48%);color:var(--txt);font:16px system-ui,Arial}
+header{padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid #293957;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-weight:950;font-size:25px;letter-spacing:2px}.logo span{color:var(--cyan)}.tag{font-size:12px;color:var(--muted);letter-spacing:1px}
+main{max-width:1120px;margin:auto;padding:26px 18px 65px}.hero{padding:14px 0 24px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.03;margin:8px 0}.hero p{color:var(--muted);max-width:680px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(145deg,#172541,#101629);border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;min-height:290px}.art{height:130px;border-radius:12px;margin-bottom:13px;display:grid;place-items:center;font-size:58px;overflow:hidden}.rift{background:linear-gradient(135deg,#152c57,#562a65)}.night{background:linear-gradient(135deg,#081b27,#263044)}.future{background:linear-gradient(135deg,#17223b,#252b48)}.card h2{margin:0 0 5px}.card p{color:var(--muted);font-size:14px;flex:1;margin:0 0 13px}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,#087e9c,#723db0);color:white;padding:12px 16px;font-weight:800;cursor:pointer}.btn.secondary{background:#1b2945;border:1px solid #3c5076}.btn:disabled{opacity:.45;cursor:not-allowed}.tagpill{display:inline-block;border:1px solid #315d77;color:var(--cyan);border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:1px}
+.note{margin-top:22px;padding:16px;background:#10182a;border:1px solid #2c3e5e;border-radius:13px;color:var(--muted)}.note strong{color:white}
+footer{text-align:center;color:#7787a8;padding:25px;font-size:12px}
+#gameModal{display:none;position:fixed;inset:0;background:#03050df2;z-index:10;padding:12px;overflow:auto}#gameModal.open{display:block}.gamebox{max-width:1050px;margin:1vh auto;background:#0d1527;border:1px solid #405478;border-radius:16px;padding:13px}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gamehead h2{margin:4px 0}.hud{display:flex;gap:9px;flex-wrap:wrap;color:#cbd7f0;font-size:13px}.hud span{background:#172440;border:1px solid #304363;border-radius:8px;padding:6px 9px}
+.canvaswrap{display:flex;justify-content:center;margin-top:10px;background:#050914;border-radius:12px;padding:8px;overflow:hidden}canvas{display:block;max-width:100%;height:auto;border-radius:7px;image-rendering:pixelated;touch-action:none}
+.instructions{font-size:13px;color:var(--muted);margin:10px 2px}.gameactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.touch{display:none;justify-content:space-between;gap:12px;margin-top:9px;user-select:none}.touch div{display:flex;gap:8px}.touch button{min-width:58px;min-height:48px;font-size:20px;border:1px solid #45618e;border-radius:10px;background:#1a2b4c;color:white;touch-action:none}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:#03050dcc;z-index:20;padding:20px}.overlay.hidden{display:none}.dialog{max-width:470px;width:100%;background:#111b31;border:1px solid #48618a;border-radius:16px;padding:24px;text-align:center}.dialog h2{font-size:30px;margin:0 0 8px}.dialog p{color:#b4c1da}.dialog .btn{margin:5px}
+@media(max-width:700px){.touch{display:flex}.gamebox{padding:8px}.gamehead{align-items:flex-start}.hud{font-size:11px}}
+
+/* RELEASE 03 category hub + responsive touch controls */
+.category-nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 24px;position:sticky;top:0;z-index:5;padding:10px 0;background:#080d18eF;backdrop-filter:blur(12px)}
+.category-nav button{border:1px solid #34496d;background:#121e35;color:#dce9ff;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer}
+.category-nav button.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#6adff5;color:#fff}
+.game-section{margin:24px 0 32px}.game-section h2{font-size:25px;margin:0 0 5px}.section-desc{color:var(--muted);margin:0 0 15px;font-size:14px}.external{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.external a{display:inline-block;text-decoration:none;color:#fff;background:#1b2945;border:1px solid #3c5076;border-radius:10px;padding:11px 14px;font-weight:800}.external a:hover{border-color:var(--cyan)}
+.card .art{position:relative}.art.rift{background:linear-gradient(#6bd5ff 0 58%,#a8e86d 58% 100%)}.art.rift:before{content:'☁️     ☁️';position:absolute;top:12px;left:15px;font-size:24px;letter-spacing:12px}.art.rift:after{content:'🟩 🟫 🟨 🟩';position:absolute;bottom:9px;font-size:25px;letter-spacing:3px}.art.night{background:radial-gradient(circle at 50% 30%,#35456b,#08111f 70%)}
+.touch{display:none;justify-content:space-between;align-items:end;gap:14px;margin-top:12px;user-select:none;-webkit-user-select:none;touch-action:none}.touch .pad,.touch .actions{display:flex;gap:8px;align-items:center}.touch button{min-width:58px;min-height:54px;font-size:21px;font-weight:900;border:1px solid #6686b7;border-radius:15px;background:linear-gradient(145deg,#263d66,#121f39);color:white;box-shadow:0 4px 0 #080e1a;touch-action:none;user-select:none;-webkit-user-select:none}.touch button:active{transform:translateY(3px);box-shadow:0 1px 0 #080e1a;background:#315b88}.touch .flash-btn{font-size:14px;min-width:72px}
+@media(max-width:700px){.touch{display:flex}.gamebox{padding:8px}.gamehead{align-items:flex-start}.hud{font-size:11px}.category-nav{position:relative}.category-nav button{font-size:12px;padding:9px 11px}.canvaswrap{padding:3px}.gameModal{padding:4px}}
+@media(pointer:coarse){.touch{display:flex}}
+
+<style>
+/* NEXUS in-site web tabs */
+.webhub{margin:22px 0 30px;padding:16px;background:linear-gradient(145deg,#111d34,#0c1425);border:1px solid #31486d;border-radius:18px;box-shadow:0 16px 40px #0005}
+.webhub-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.webhub-head h2{margin:0;font-size:23px}.webtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;scrollbar-width:thin}
+.webtabs button{white-space:nowrap;border:1px solid #3a5077;background:#172541;color:#eaf3ff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.webtabs button.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#71e6ff}
+.webframe-wrap{position:relative;background:#050914;border:1px solid #344969;border-radius:13px;overflow:hidden}
+#siteFrame{display:block;width:100%;height:min(72vh,760px);min-height:430px;border:0;background:#fff}
+.webhub-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.webhub-tools input{flex:1;min-width:190px;background:#080f1e;border:1px solid #40577d;color:#fff;border-radius:9px;padding:11px 12px;font:inherit}
+.webhub-tools a,.webhub-tools button{border:1px solid #3c5076;background:#1b2945;color:#fff;border-radius:9px;padding:11px 14px;font-weight:800;text-decoration:none;cursor:pointer}
+.webhub-note{font-size:12px;color:#a5b2cf;margin:10px 2px 0;line-height:1.5}
+@media(max-width:650px){.webhub{padding:10px}.webtabs button{padding:10px 12px;font-size:13px}#siteFrame{height:65vh;min-height:380px}.webhub-head h2{font-size:19px}}
+</style>
+
+</style></head>
+<body>
+<header><div><div class="logo">NEXUS <span>GAMES</span></div><div class="tag">PLAY BEYOND THE ORDINARY</div></div><span class="tagpill">RELEASE 04 · GAMING HUB</span></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR GAME LIBRARY STARTS HERE</div><h1>Find your <span style="color:var(--cyan)">next game.</span></h1><p>Browse by game type. Play NEXUS-made games right here, or open supported games on their official websites. Built for keyboard, phone and iPad.</p></section>
+<nav class="category-nav" aria-label="Game categories">
+<button class="active" onclick="showCategory('all',this)">ALL GAMES</button><button onclick="showCategory('two',this)">2D GAMES</button><button onclick="showCategory('three',this)">3D GAMES</button><button onclick="showCategory('console',this)">CONSOLE</button><button onclick="showCategory('online',this)">ONLINE & CLOUD</button>
+</nav>
+
+<section class="webhub" aria-label="NEXUS website tabs">
+  <div class="webhub-head"><div><span class="eyebrow">BROWSE WITHOUT LEAVING NEXUS</span><h2>🌐 NEXUS Web Tabs</h2></div><span class="tagpill">IN-SITE WEB VIEW</span></div>
+  <div class="webtabs" role="tablist" aria-label="Gaming websites">
+    <button class="active" role="tab" aria-selected="true" onclick="loadSite('nowgg',this)">now.gg</button>
+    <button role="tab" aria-selected="false" onclick="loadSite('xbox',this)">Xbox Cloud</button>
+    <button role="tab" aria-selected="false" onclick="loadSite('geforce',this)">GeForce NOW</button>
+    <button role="tab" aria-selected="false" onclick="loadSite('roblox',this)">Roblox</button>
+    <button role="tab" aria-selected="false" onclick="loadSite('custom',this)">Custom Website</button>
+  </div>
+  <div class="webframe-wrap"><iframe id="siteFrame" title="Selected gaming website" src="https://now.gg/" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="webhub-tools"><a id="openSite" href="https://now.gg/" target="_blank" rel="noopener noreferrer">OPEN THIS SITE IN NEW TAB ↗</a><input id="customSite" type="url" inputmode="url" placeholder="https://example.com" aria-label="Custom website address"><button type="button" onclick="loadCustomSite()">GO</button></div>
+  <p class="webhub-note" id="webNote">If the page appears blank or says it refused to connect, that website blocks being shown inside other websites. Use “Open this site in new tab” instead. NEXUS cannot bypass a site's security or sign-in rules.</p>
+</section>
+
+<section class="game-section" data-category="two"><h2>🕹️ 2D Games</h2><p class="section-desc">Platformers, adventures and side-scrolling action.</p><div class="cards">
+<article class="card"><div class="art rift">🍄⭐</div><span class="tagpill">2D PLATFORM ADVENTURE</span><h2>RIFT RUNNER</h2><p>Run, jump, stomp enemies, collect coins and explore colorful levels with grassy hills, brick platforms, question blocks and pipes.</p><button class="btn" onclick="startRift()">PLAY HERE</button></article>
+<article class="card"><div class="art night">🌘🔦</div><span class="tagpill">2D HORROR SURVIVAL</span><h2>NIGHTFALL</h2><p>Explore a dark research facility, find three access keys, use your flashlight and escape the creature hunting the halls.</p><button class="btn" onclick="startNight()">PLAY HERE</button></article>
+</div></section>
+<section class="game-section" data-category="three"><h2>🌍 3D Games</h2><p class="section-desc">Explore worlds, race, build and survive.</p><div class="cards"><article class="card"><div class="art future">🧱🌲</div><span class="tagpill">IN DEVELOPMENT</span><h2>WORLDS</h2><p>A block-building survival adventure with crafting, exploration and a world to shape.</p><button class="btn secondary" disabled>COMING SOON</button></article><article class="card"><div class="art future">🏎️💨</div><span class="tagpill">PLAYABLE KART RACER</span><h2>NEXUS KART RUSH</h2><p>Race against seven AI rivals, collect boosts, drift around corners and customize your driver and kart. Works with keyboard, phone and iPad touch controls.</p><a class="btn" href="./kart-rush.html">PLAY KART RUSH</a></article></div></section>
+<section class="game-section" data-category="console"><h2>🎮 Console Games</h2><p class="section-desc">Open official services that offer supported games and cloud play. Availability depends on account, region and device.</p><div class="cards"><article class="card"><div class="art future">🎮☁️</div><span class="tagpill">OFFICIAL SERVICE</span><h2>Xbox Cloud Gaming</h2><p>Browse Microsoft's cloud gaming service and its supported titles.</p><div class="external"><a href="https://www.xbox.com/play" target="_blank" rel="noopener">OPEN XBOX CLOUD</a></div></article><article class="card"><div class="art future">🖥️⚡</div><span class="tagpill">OFFICIAL SERVICE</span><h2>GeForce NOW</h2><p>Stream supported PC games through NVIDIA's official service.</p><div class="external"><a href="https://www.nvidia.com/geforce-now/" target="_blank" rel="noopener">OPEN GEFORCE NOW</a></div></article></div></section>
+<section class="game-section" data-category="online"><h2>🌐 Online & Cloud Games</h2><p class="section-desc">Play online experiences on their official platforms. NEXUS does not host or own these games.</p><div class="cards"><article class="card"><div class="art future">🧑‍🚀🌈</div><span class="tagpill">OFFICIAL GAME PLATFORM</span><h2>Roblox</h2><p>Discover millions of community-created experiences on Roblox.</p><div class="external"><a href="https://www.roblox.com/" target="_blank" rel="noopener">OPEN ROBLOX</a></div></article><article class="card"><div class="art future">☁️🎮</div><span class="tagpill">CLOUD GAMING</span><h2>now.gg</h2><p>Visit now.gg to browse games available to play through its cloud platform.</p><div class="external"><a href="https://now.gg/" target="_blank" rel="noopener">OPEN NOW.GG</a></div></article></div></section>
+<div class="note"><strong>About cloud play:</strong> External game buttons open the official service. Embedding now.gg games directly inside NEXUS requires a whitelisted domain and developer client/app credentials from now.gg; those are not connected yet. <a href="https://docs.now.gg/get-ready/additional-guides" target="_blank" rel="noopener" style="color:var(--cyan)">Read now.gg's embedding guide</a>.</div>
+</main><footer>NEXUS GAMES · RELEASE 05</footer>
+
+<div id="gameModal"><div class="gamebox"><div class="gamehead"><div><span class="tagpill" id="genre">GAME</span><h2 id="gameTitle">Game</h2><div class="hud" id="hud"></div></div><button class="btn secondary" onclick="quitGame()">EXIT GAME</button></div><div class="canvaswrap"><canvas id="screen" width="960" height="540"></canvas></div><div class="instructions" id="help"></div><div class="touch" id="touch"></div><div class="gameactions"><button class="btn secondary" onclick="restartCurrent()">RESTART</button><button class="btn secondary" onclick="pauseToggle()" id="pauseBtn">PAUSE</button></div></div></div>
+<div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="ovTitle">LEVEL COMPLETE</h2><p id="ovText"></p><div id="ovButtons"></div></div></div>
+<script>
+const siteChoices={nowgg:{name:'now.gg',url:'https://now.gg/',note:'now.gg homepage. Its official developer embed module is for approved game embeds and requires a whitelisted domain plus client/app credentials.'},xbox:{name:'Xbox Cloud Gaming',url:'https://www.xbox.com/play',note:'Xbox Cloud Gaming may refuse iframe display. It is officially playable in supported browsers by visiting xbox.com/play and signing in.'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/',note:'GeForce NOW may block iframe display or require its own sign-in flow. Open it in a new tab if needed.'},roblox:{name:'Roblox',url:'https://www.roblox.com/',note:'Roblox may block iframe display and may require its own login or app/player.'}};
+function loadSite(key,button){
+  const choice=siteChoices[key];if(!choice)return;
+  document.querySelectorAll('.webtabs button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  if(button){button.classList.add('active');button.setAttribute('aria-selected','true')}
+  const frame=document.getElementById('siteFrame');frame.src=choice.url;
+  document.getElementById('openSite').href=choice.url;
+  document.getElementById('openSite').textContent='OPEN '+choice.name.toUpperCase()+' IN NEW TAB ↗';
+  document.getElementById('webNote').textContent=choice.note+' If the embedded view is blank or refuses to connect, use the new-tab button. Some services restrict iframe embedding.';
+}
+function loadCustomSite(){
+  const field=document.getElementById('customSite');let raw=field.value.trim();
+  if(!raw){field.focus();return}
+  if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+  let parsed;try{parsed=new URL(raw)}catch(e){document.getElementById('webNote').textContent='That web address does not look valid. Enter a full address such as https://example.com.';return}
+  if(!['http:','https:'].includes(parsed.protocol)){document.getElementById('webNote').textContent='Only regular http:// and https:// website addresses are supported.';return}
+  document.querySelectorAll('.webtabs button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  const customButton=document.querySelector('.webtabs button[onclick*="custom"]');if(customButton){customButton.classList.add('active');customButton.setAttribute('aria-selected','true')}
+  document.getElementById('siteFrame').src=parsed.href;document.getElementById('openSite').href=parsed.href;document.getElementById('openSite').textContent='OPEN CUSTOM SITE IN NEW TAB ↗';
+  document.getElementById('webNote').textContent='Trying '+parsed.hostname+'. If it refuses to display, that website blocks embedding; open it in a new tab instead.';
+}
+document.getElementById('customSite').addEventListener('keydown',e=>{if(e.key==='Enter')loadCustomSite()});
+function showCategory(which,button){document.querySelectorAll('.category-nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');document.querySelectorAll('.game-section').forEach(sec=>{sec.style.display=(which==='all'||sec.dataset.category===which)?'':'none'});}
+const modal=document.getElementById('gameModal'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay');
+let current='',raf=0,last=0,paused=false,keys={},touchKeys={},state=null;
+const W=960,H=540;
+function hud(items){document.getElementById('hud').innerHTML=items.map(x=>`<span>${x}</span>`).join('')}
+function showGame(name,genre,help){current=name;modal.classList.add('open');document.getElementById('gameTitle').textContent=name;document.getElementById('genre').textContent=genre;document.getElementById('help').textContent=help;overlay.classList.add('hidden');paused=false;document.getElementById('pauseBtn').textContent='PAUSE';makeTouch()}
+function makeTouch(){let t=document.getElementById('touch');t.innerHTML='';let pad=document.createElement('div'),actions=document.createElement('div');pad.className='pad';actions.className='actions';function add(parent,label,k,cls=''){let b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.setAttribute('aria-label',label);b.onpointerdown=e=>{e.preventDefault();touchKeys[k]=true};let release=()=>touchKeys[k]=false;b.onpointerup=release;b.onpointerleave=release;b.onpointercancel=release;parent.appendChild(b)}if(current==='NIGHTFALL'){add(pad,'◀','a');add(pad,'▲','w');add(pad,'▼','s');add(pad,'▶','d');add(actions,'🔦 FLASHLIGHT','f','flash-btn')}else{add(pad,'◀','a');add(pad,'▶','d');add(actions,'JUMP','jump');add(actions,'ATTACK','attack')}t.append(pad,actions)}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='escape'&&modal.classList.contains('open'))pauseToggle()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function down(k){return !!(keys[k]||touchKeys[k])}
+function clearKeys(){keys={};touchKeys={}}
+function quitGame(){cancelAnimationFrame(raf);modal.classList.remove('open');overlay.classList.add('hidden');clearKeys();current=''}
+function restartCurrent(){if(current==='RIFT RUNNER')startRift();if(current==='NIGHTFALL')startNight()}
+function pauseToggle(){if(!current)return;paused=!paused;document.getElementById('pauseBtn').textContent=paused?'RESUME':'PAUSE';if(!paused){last=performance.now();raf=requestAnimationFrame(tick)}}
+function dialog(title,text,buttons){cancelAnimationFrame(raf);document.getElementById('ovTitle').textContent=title;document.getElementById('ovText').textContent=text;let el=document.getElementById('ovButtons');el.innerHTML='';buttons.forEach(([label,fn])=>{let b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;el.appendChild(b)});overlay.classList.remove('hidden')}
+function startLoop(){last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function tick(now){if(!current||paused||!state)return;let dt=Math.min((now-last)/1000,.033);last=now;if(current==='RIFT RUNNER')updateRift(dt);else updateNight(dt);raf=requestAnimationFrame(tick)}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function text(s,x,y,size=22,color='white'){ctx.fillStyle=color;ctx.font=`bold ${size}px system-ui`;ctx.fillText(s,x,y)}
+// RIFT RUNNER
+const levels=[
+ {name:'The Outskirts',len:2100,platforms:[[0,490,580,50],[650,450,260,30],[1010,400,250,30],[1370,455,280,30],[1740,420,360,30]],shards:[[300,440],[760,400],[1110,350],[1470,405],[1850,370]],enemies:[520,850,1190,1580,1900]},
+ {name:'Broken Foundry',len:2450,platforms:[[0,490,420,50],[500,430,240,30],[820,370,250,30],[1160,440,300,30],[1540,380,240,30],[1850,430,600,30]],shards:[[180,440],[580,380],[900,320],[1250,390],[1640,330],[2080,380]],enemies:[390,710,1020,1420,1780,2200]},
+ {name:'The Rift Core',len:2700,platforms:[[0,490,500,50],[580,420,250,30],[920,350,260,30],[1280,430,250,30],[1640,350,280,30],[2040,430,660,30]],shards:[[250,440],[660,370],[1000,300],[1370,380],[1740,300],[2200,380]],enemies:[450,760,1100,1500,1850,2300]}
+];
+function initRift(level=0,total=0,lives=3){let L=levels[level];state={level,total,lives,L,cam:0,player:{x:55,y:420,vx:0,vy:0,w:32,h:48,ground:false,face:1,inv:0},shards:L.shards.map(([x,y])=>({x,y,got:false})),enemies:L.enemies.map((x,i)=>({x,y:448,base:x,dir:i%2?1:-1,alive:true})),checkpoint:55,exit:false,won:false,attack:0};hud([`STAGE ${level+1}/3`,`SHARDS ${total}`,`HEARTS ${'♥'.repeat(lives)}`]);}
+function startRift(){showGame('RIFT RUNNER','2D ACTION PLATFORMER','Move: A/D or ←/→ · Jump: W/↑/Space · Attack: J or touch ATTACK · Reach the glowing portal.');initRift();startLoop()}
+function updateRift(dt){let s=state,p=s.player,L=s.L;let move=(down('d')||down('arrowright')?1:0)-(down('a')||down('arrowleft')?1:0);p.vx=move*250;if(move)p.face=move;if((down(' ')||down('w')||down('arrowup')||down('jump'))&&p.ground){p.vy=-570;p.ground=false}if(down('j')||down('attack'))s.attack=.16;s.attack=Math.max(0,s.attack-dt);p.vy+=1450*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.inv=Math.max(0,p.inv-dt);p.x=Math.max(0,Math.min(L.len-p.w,p.x));p.ground=false;
+let floors=[[0,490,L.len,70],...L.platforms];for(let f of floors){if(p.x+p.w>f[0]&&p.x<f[0]+f[2]&&p.y+p.h>=f[1]&&p.y+p.h-p.vy*dt<=f[1]+8&&p.vy>=0){p.y=f[1]-p.h;p.vy=0;p.ground=true}}
+for(let e of s.enemies){if(!e.alive)continue;e.x+=e.dir*70*dt;if(Math.abs(e.x-e.base)>75)e.dir*=-1;let near=Math.abs((p.x+p.w/2)-(e.x+16))<43&&Math.abs((p.y+p.h/2)-(e.y+20))<48;if(near&&s.attack>0&&((p.x<e.x&&p.face===1)||(p.x>e.x&&p.face===-1))){e.alive=false;s.total+=1}else if(near&&p.inv<=0){if(p.vy>100&&p.y+p.h<e.y+22){e.alive=false;p.vy=-300;s.total++}else{ s.lives--;p.inv=1.4;p.vy=-260;p.x=Math.max(s.checkpoint,p.x-45);if(s.lives<=0){hud([`STAGE ${s.level+1}`,`SHARDS ${s.total}`]);dialog('RUN OVER','Your energy is depleted. Try the stage again.',[['TRY AGAIN',()=>{overlay.classList.add('hidden');initRift(s.level,s.total,3);startLoop()}],['EXIT',quitGame]]);return}}}}
+for(let c of s.shards)if(!c.got&&Math.abs(p.x-c.x)<27&&Math.abs(p.y-c.y)<42){c.got=true;s.total++}
+if(p.x>s.checkpoint+300)s.checkpoint=Math.max(s.checkpoint,Math.floor(p.x/500)*500);
+if(p.y>H+100){s.lives--;p.x=s.checkpoint;p.y=390;p.vy=0;if(s.lives<=0){dialog('RUN OVER','You fell into the rift.',[['TRY AGAIN',()=>{overlay.classList.add('hidden');initRift(s.level,s.total,3);startLoop()}],['EXIT',quitGame]]);return}}
+if(p.x>L.len-90){if(s.level===2){dialog('RIFT SEALED','You escaped the core! Total shards: '+s.total+'.',[['PLAY AGAIN',()=>{overlay.classList.add('hidden');initRift()}],['EXIT',quitGame]]);return}else{let next=s.level+1,total=s.total,lives=s.lives;dialog('STAGE CLEAR',L.name+' complete! Your shards carry forward.',[['NEXT STAGE',()=>{overlay.classList.add('hidden');initRift(next,total,lives);startLoop()}],['EXIT',quitGame]]);return}}
+drawRift()}
+function drawRift(){let s=state,p=s.player,L=s.L,c=s.cam=Math.max(0,Math.min(L.len-W,p.x-300));
+// bright sky and layered hills
+let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#59c9ff');sky.addColorStop(.72,'#b5edff');sky.addColorStop(1,'#e5f8ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+// fluffy clouds
+for(let i=0;i<9;i++){let x=((i*190-c*.18)%(W+180)+W+180)%(W+180)-60,y=55+(i%3)*55;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.arc(x+24,y-10,28,0,Math.PI*2);ctx.arc(x+52,y,21,0,Math.PI*2);ctx.fill()}
+// distant rounded hills
+for(let i=0;i<8;i++){let x=i*190-(c*.35%190);ctx.fillStyle=i%2?'#73ce68':'#8cdd73';ctx.beginPath();ctx.arc(x+65,490,105,Math.PI,0);ctx.fill()}
+// decorative bushes and block platforms
+for(let f of L.platforms){let x=f[0]-c;if(x>W||x+f[2]<0)continue;rect(x,f[1],f[2],f[3],'#b96a35');rect(x,f[1],f[2],8,'#62c84f');for(let bx=0;bx<f[2];bx+=32){rect(x+bx,f[1]+12,30,3,'#e49a52');rect(x+bx+14,f[1]+16,3,10,'#8a482b')}}
+// ground
+rect(-c,490,L.len,70,'#b96a35');rect(-c,490,L.len,12,'#55bf42');for(let x=0;x<L.len;x+=42){rect(x-c,510,38,4,'#d68a4b');rect(x-c+18,520,4,12,'#8a482b')}
+// green pipes at scenic positions
+for(let x of [430,980,1510]){let px=x-c;if(px>-100&&px<W+20){rect(px,420,58,70,'#159b45');rect(px-7,410,72,17,'#27c95d');rect(px+8,430,8,55,'#62e58a')}}
+// floating question blocks and coins
+for(let i=0;i<Math.ceil(L.len/420);i++){let bx=220+i*420-c,by=300+(i%2)*22;if(bx>-40&&bx<W+20){rect(bx,by,34,34,'#f6b82d');rect(bx+4,by+4,26,26,'#ffd85b');text('?',bx+10,by+26,24,'#fff8cb');rect(bx,by,34,4,'#fff0a2')}}
+for(let a of s.shards)if(!a.got){ctx.fillStyle='#ffdc38';ctx.beginPath();ctx.ellipse(a.x-c,a.y,9,13,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff4a5';ctx.fillRect(a.x-c-2,a.y-8,3,8)}
+// little walking enemy creatures
+for(let e of s.enemies)if(e.alive){ctx.fillStyle='#9a4a2d';ctx.beginPath();ctx.ellipse(e.x-c+16,e.y+24,18,15,0,0,Math.PI*2);ctx.fill();rect(e.x-c+6,e.y+11,7,8,'#fff');rect(e.x-c+21,e.y+11,7,8,'#fff');rect(e.x-c+8,e.y+34,8,5,'#593020');rect(e.x-c+22,e.y+34,8,5,'#593020')}
+// original red-cap adventurer sprite, not Nintendo artwork
+if(p.inv<=0||Math.floor(p.inv*12)%2===0){let x=p.x-c,y=p.y;ctx.save();if(p.face<0){ctx.translate(x+32,0);ctx.scale(-1,1);x=0}else{x=p.x-c} // draw facing right
+rect(x+6,y+1,22,9,'#d92e35');rect(x+3,y+8,27,6,'#ed3d3c');rect(x+9,y+13,17,13,'#f2b47c');rect(x+23,y+17,3,3,'#202020');rect(x+7,y+25,22,14,'#2874d8');rect(x+5,y+27,7,13,'#f2b47c');rect(x+24,y+27,7,13,'#f2b47c');rect(x+6,y+39,10,8,'#6d3924');rect(x+21,y+39,10,8,'#6d3924');rect(x+5,y+46,13,3,'#38241d');rect(x+20,y+46,13,3,'#38241d');ctx.restore()}
+if(s.attack>0){rect(p.x-c+(p.face===1?30:-20),p.y+18,25,7,'#fff18b')}
+// goal flag and castle-like portal
+rect(L.len-78-c,360,8,130,'#fff');ctx.fillStyle='#ed4b55';ctx.beginPath();ctx.moveTo(L.len-70-c,365);ctx.lineTo(L.len-25-c,380);ctx.lineTo(L.len-70-c,395);ctx.fill();rect(L.len-105-c,470,65,20,'#a4a4b5');rect(L.len-95-c,445,15,25,'#c7cad8');rect(L.len-65-c,445,15,25,'#c7cad8');text('GOAL',L.len-104-c,430,14,'#fff');text(L.name,25,38,18,'#17456d')}
+
+
+// NIGHTFALL
+const maze=[
+"####################",
+"#P....#.......#....#",
+"#.##..#.#####.#.##.#",
+"#....K#.....#.#....#",
+"####.#####..#.#.####",
+"#....#...#..#.#....#",
+"#.####.#.#..#.####.#",
+"#......#.#..#...K..#",
+"#.######.####.###..#",
+"#....#......#......#",
+"###..#.####.###.##.#",
+"#....#....K....#...#",
+"#.######.#########.#",
+"#.................E#",
+"####################"
+];
+function initNight(){let grid=maze.map(r=>r.split(''));let p={x:1.5,y:1.5},monster={x:18.5,y:1.5},keysFound=0;state={grid,p,monster,keysFound,steps:0,flash:100,alive:true,won:false,lastMove:0,monsterTick:0,seen:new Set()};hud(['KEYS 0/3','FLASHLIGHT 100%','FIND THE EXIT']);}
+function startNight(){showGame('NIGHTFALL','HORROR SURVIVAL','Move: WASD or arrow keys · F or touch FLASHLIGHT · Find 3 keys, avoid the creature and reach E. The flashlight reveals nearby corridors.');initNight();drawNight();startLoop()}
+function tile(x,y){return state.grid[y]?.[x]||'#'}
+function walkable(x,y){return tile(x,y)!=='#'}
+function updateNight(dt){let s=state;s.flash=Math.max(0,s.flash-dt*1.3);if(down('f'))s.flash=Math.min(100,s.flash+dt*10);
+s.lastMove-=dt;if(s.lastMove<=0){let dx=(down('d')||down('arrowright')?1:0)-(down('a')||down('arrowleft')?1:0),dy=(down('s')||down('arrowdown')?1:0)-(down('w')||down('arrowup')?1:0);if(dx||dy){let nx=Math.floor(s.p.x+dx),ny=Math.floor(s.p.y+dy);if(walkable(nx,ny)){s.p.x=nx+.5;s.p.y=ny+.5;s.steps++;s.lastMove=.14;let t=tile(nx,ny);if(t==='K'){s.grid[ny][nx]='.';s.keysFound++;}if(t==='E'&&s.keysFound>=3){dialog('YOU ESCAPED','You found all three access keys and escaped the facility.',[['PLAY AGAIN',()=>{overlay.classList.add('hidden');initNight();startLoop()}],['EXIT',quitGame]]);return}}}}
+s.monsterTick+=dt;if(s.monsterTick>.7){s.monsterTick=0;let mx=Math.round(s.monster.x),my=Math.round(s.monster.y),px=Math.round(s.p.x),py=Math.round(s.p.y);let opts=[[mx+1,my],[mx-1,my],[mx,my+1],[mx,my-1]].filter(([x,y])=>walkable(x,y));opts.sort((a,b)=>(Math.abs(a[0]-px)+Math.abs(a[1]-py))-(Math.abs(b[0]-px)+Math.abs(b[1]-py)));if(opts.length){s.monster.x=opts[0][0]+.5;s.monster.y=opts[0][1]+.5}}
+if(Math.hypot(s.p.x-s.monster.x,s.p.y-s.monster.y)<.55){dialog('CAUGHT','The creature found you in the dark.',[['TRY AGAIN',()=>{overlay.classList.add('hidden');initNight();startLoop()}],['EXIT',quitGame]]);return}
+hud([`KEYS ${s.keysFound}/3`,`FLASHLIGHT ${Math.ceil(s.flash)}%`,`STEPS ${s.steps}`]);drawNight()}
+function drawNight(){let s=state;rect(0,0,W,H,'#03070d');let cell=36,ox=(W-20*cell)/2,oy=(H-15*cell)/2,px=Math.floor(s.p.x),py=Math.floor(s.p.y),radius=s.flash>0?5:2;
+for(let y=0;y<15;y++)for(let x=0;x<20;x++){let d=Math.abs(x-px)+Math.abs(y-py),visible=d<=radius||d<=2;let t=s.grid[y][x],col=t==='#'?'#202d40':'#66758a';if(!visible)col='#080d15';rect(ox+x*cell,oy+y*cell,cell-2,cell-2,col);if(visible&&t==='K'){text('◆',ox+x*cell+7,oy+y*cell+26,22,'#ffe36e')}if(visible&&t==='E'){text('EXIT',ox+x*cell+1,oy+y*cell+23,13,s.keysFound===3?'#6dffb0':'#ff7979')}}
+let ex=ox+s.p.x*cell,ey=oy+s.p.y*cell,mx=ox+s.monster.x*cell,my=oy+s.monster.y*cell;ctx.fillStyle='#64eaff';ctx.beginPath();ctx.arc(ex,ey,11,0,Math.PI*2);ctx.fill();let md=Math.hypot(s.p.x-s.monster.x,s.p.y-s.monster.y);if(md<radius+1){ctx.fillStyle='#ff3d68';ctx.beginPath();ctx.arc(mx,my,13,0,Math.PI*2);ctx.fill();text('!',mx-5,my-20,20,'#ff547a')}
+if(s.flash<=0)text('FLASHLIGHT EMPTY — press F to recharge slowly',235,510,15,'#ffadad')}
+function updateRiftDummy(){}
+</script></body></html>
