@@ -283,7 +283,7 @@ function updateBrowserControls(){
   const tab=nexusBrowserTabs[nexusBrowserActive];if(!tab)return;
   document.getElementById('browserAddress').value=tab.url;
   document.getElementById('openBrowserPage').href=tab.url;
-  document.getElementById('webNote').textContent='NEXUS Browser · '+tab.url+' · If this website refuses to display inside NEXUS, use OPEN OUTSIDE.';
+  document.getElementById('webNote').textContent='NEXUS Browser · '+tab.url+' · If the site says it refused to connect, it blocks iframe embedding. Use OPEN OUTSIDE to visit it directly.';
 }
 function newBrowserTab(url='https://www.google.com/'){ 
   browserShow();const target=browserNormalize(url)||'https://www.google.com/';
@@ -308,7 +308,13 @@ function navigateBrowser(focus=true){
 function browserBack(){const t=nexusBrowserTabs[nexusBrowserActive];if(!t)return;if(t.historyIndex>0){t.historyIndex--;t.url=t.history[t.historyIndex];t.frame.src=t.url;updateBrowserControls();renderBrowserTabs()}else{try{t.frame.contentWindow.history.back()}catch(e){}}}
 function browserReload(){const t=nexusBrowserTabs[nexusBrowserActive];if(t){try{t.frame.contentWindow.location.reload()}catch(e){t.frame.src=t.url}}}
 document.getElementById('browserAddress').addEventListener('keydown',e=>{if(e.key==='Enter')navigateBrowser()});
-function openInNexusBrowser(url){const button=[...document.querySelectorAll('.webtabs button')].find(b=>b.textContent.includes('Browser'));activateWebTab(button);browserShow();newBrowserTab(url);document.querySelector('.webhub').scrollIntoView({behavior:'smooth',block:'start'});}
+function openInNexusBrowser(url){
+  const browserTabButton=document.querySelector('.webtabs button[onclick^="loadBrowserTab"]');
+  if(browserTabButton)loadBrowserTab(browserTabButton);else browserShow();
+  newBrowserTab(url);
+  const address=document.getElementById('browserAddress');if(address)address.value=browserNormalize(url)||url;
+  const hub=document.querySelector('.webhub');if(hub)hub.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function loadCustomSite(){const raw=document.getElementById('customSite').value.trim();if(!raw){document.getElementById('customSite').focus();return}const target=browserNormalize(raw);if(!target){document.getElementById('webNote').textContent='Enter a valid http:// or https:// website address.';return}openInNexusBrowser(target);}
 document.getElementById('customSite').addEventListener('keydown',e=>{if(e.key==='Enter')loadCustomSite()});
 let selectedGameCategory='all';
