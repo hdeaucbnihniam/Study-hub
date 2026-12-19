@@ -1,7 +1,7 @@
 /* First-party NEXUS shell cache only.
    Third-party game requests are never intercepted or proxied. */
-const CACHE_NAME = "nexus-shell-v4";
-const SHELL_FILES = ["./", "./index.html", "./explore.html", "./play.html", "./apps.json", "./app-loader.js"];
+const CACHE_NAME = "nexus-shell-v5";
+const SHELL_FILES = ["./", "./index.html", "./explore.html", "./play.html", "./emulator.html", "./apps.json", "./app-loader.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
