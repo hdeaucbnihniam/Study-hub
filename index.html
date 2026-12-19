@@ -244,8 +244,8 @@ footer{border-top:1px solid #2e2033;color:#8d7890}
 <div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="ovTitle">LEVEL COMPLETE</h2><p id="ovText"></p><div id="ovButtons"></div></div></div>
 <script src="app-loader.js"></script>
 <script>
-function openInNexusBrowser(url){window.open('explore.html?url='+encodeURIComponent(url),'_blank','noopener,noreferrer');}
-function openNexusInstantPlay(url,title){const q=new URL('play.html',window.location.href);q.searchParams.set('url',url);q.searchParams.set('title',title||'NEXUS Game');const a=document.createElement('a');a.href=q.href;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();}
+function openInNexusBrowser(url,title){const q=new URL('explore.html',window.location.href);q.searchParams.set('url',url);if(title)q.searchParams.set('title',title);window.open(q.href,'_blank','noopener,noreferrer');}
+function openNexusInstantPlay(url,title){openInNexusBrowser(url,title||'NEXUS Game');}
 let selectedGameCategory='all';
 function showCategory(which,button){
   selectedGameCategory=which;

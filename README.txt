@@ -49,3 +49,10 @@ DEPLOYMENT CHECKLIST
 2. Keep index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt together.
 3. Open the site once, then refresh Explore and Instant Play. If an embedded game is blank, test its official publisher link; this is an iframe/publisher limitation, not something the loader can force.
 4. No pending games were added in this update. BayDay.io, Newbz.io, and Hazmob FPS Save remain pending until you explicitly approve them.
+
+
+NEXUS BROWSER TAB ROUTING UPDATE
+- Game launch buttons route to explore.html?url=... so each game opens inside a NEXUS Browser tab.
+- The browser restores its saved tabs and opens the requested game as a new internal tab.
+- Slow/non-responding embeds are labeled DEV MODE CANDIDATE and can be opened at the publisher's official URL using OPEN IN NEW TAB.
+- No proxy or third-party traffic relay is included. Publisher iframe restrictions and network blocks remain enforced by the browser/network.
