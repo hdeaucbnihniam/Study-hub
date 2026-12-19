@@ -8,3 +8,9 @@ EMULATOR + CHEAT CODES UPDATE
 - Emulator runtime is loaded from the EmulatorJS CDN, so an internet connection is required.
 
 Upload all eight files together into the same GitHub Pages folder: index.html, explore.html, play.html, emulator.html, apps.json, app-loader.js, service-worker.js, and README.txt.
+
+
+NEXUS AI UPDATE
+- Added ai.html with a general-purpose assistant plus NEXUS/game/emulator help, quick prompts, and saved chat history.
+- Added worker.js as a secure backend template using the OpenAI Responses API. Deploy it separately and store OPENAI_API_KEY as a server-side secret.
+- Added AI-SETUP.txt with setup steps. GitHub Pages alone cannot run the AI backend.

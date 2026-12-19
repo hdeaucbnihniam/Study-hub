@@ -1,0 +1,22 @@
+NEXUS AI — BACKEND SETUP
+
+The AI page is included in the static site, but GitHub Pages cannot safely hold an AI API key or run the server endpoint. Deploy worker.js as a Cloudflare Worker (or adapt it to another serverless backend).
+
+1. Create a Cloudflare Worker and paste in worker.js.
+2. In Worker Settings > Variables and Secrets, add OPENAI_API_KEY as a SECRET. Paste your own OpenAI API key there. Never put the key in ai.html or any public GitHub file.
+3. Add ALLOWED_ORIGIN as a plain-text variable with this exact value:
+   https://hdeaucbnihniam.github.io
+   If you use a different Pages origin, use that exact origin instead (no trailing slash or path).
+4. Optional: add OPENAI_MODEL as a plain-text variable. Default: gpt-4.1-mini.
+5. Deploy the Worker. Its chat endpoint is the Worker URL followed by /chat.
+6. Open NEXUS AI from the homepage and paste that endpoint into the “AI backend URL” field. It is saved in that browser.
+
+The Worker calls the OpenAI Responses API. API usage is billed to the API account that owns the key. Set usage limits/billing controls on that account. The Worker applies basic request-size and origin checks; for a public deployment, add rate limiting and abuse monitoring before sharing widely.
+
+FILES TO UPLOAD TO GITHUB PAGES
+- Replace index.html and service-worker.js with the updated versions.
+- Add ai.html.
+- Keep the existing explore.html, play.html, emulator.html, app-loader.js, and apps.json.
+- worker.js is backend source; deploy it as a Worker, do not expect GitHub Pages to execute it.
+
+No API key is included in this ZIP. AI chat will connect only after the backend is deployed and its URL is entered in ai.html.
