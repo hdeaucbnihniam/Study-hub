@@ -8,7 +8,7 @@ The AI page is included in the static site, but GitHub Pages cannot safely hold 
    https://hdeaucbnihniam.github.io
    If you use a different Pages origin, use that exact origin instead (no trailing slash or path).
 4. Optional: add OPENAI_MODEL as a plain-text variable. Default: gpt-4.1-mini.
-5. Deploy the Worker. Its chat endpoint is the Worker URL followed by /chat.
+5. Deploy the Worker. Its chat endpoint is the Worker URL followed by /chat. Game-upload AI review uses the same Worker URL followed by /review.
 6. Open NEXUS AI from the homepage and paste that endpoint into the “AI backend URL” field. It is saved in that browser.
 
 The Worker calls the OpenAI Responses API. API usage is billed to the API account that owns the key. Set usage limits/billing controls on that account. The Worker applies basic request-size and origin checks; for a public deployment, add rate limiting and abuse monitoring before sharing widely.

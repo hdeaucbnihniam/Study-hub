@@ -21,10 +21,10 @@ RETRO GAME LIBRARY
 - Select PLAY IN NEXUS, then choose the ROM file you downloaded in emulator.html and press LOAD GAME.
 - NEXUS does not host or redistribute the ROM files.
 
-
-RELEASE 10 — UNDERTALE + 20 MORE GBA GAMES + N64
-- Added official-store links for UNDERTALE and the Team Undertale Yellow Game Jolt download page to the main game library. These are PC games, not console ROMs.
-- Added 20 GBA Jam 2021 homebrew titles to rom-library.html, each linking to its creator's project/download page. Download the ROM from the creator, then load it locally in emulator.html.
-- Added Nintendo 64 (N64) as an EmulatorJS core option. Supported file extensions: .n64, .z64, .v64. Performance depends on the device/browser.
-- Mario Kart 64 and other commercial Nintendo ROMs are not bundled or linked for unauthorized download. Load a ROM you are legally entitled to use.
-- Bumped service worker cache to nexus-shell-v8.
+GAME UPLOADS
+- Open upload.html from the homepage to review and save your own browser games and emulator ROMs.
+- Browser game uploads accept a ZIP with an HTML entry point or a single HTML file.
+- ROM checks support NES, SNES, Game Boy/Color, GBA, and NDS file extensions.
+- AI review requires the same Cloudflare Worker configured in ai.html. Without it, only local checks run.
+- Approved uploads are stored in IndexedDB on the current browser/device only. This static site does not publish user uploads to all visitors.
+- Browser ZIPs are inspected without execution; AI review is advisory and cannot guarantee safety or game compatibility.
