@@ -67,15 +67,3 @@ RELEASE 05 — DEV MODE + NEXUS BRAND UPDATE
 - The browser can still be blocked by publisher iframe rules; use OPEN IN NEW TAB when a publisher disallows embedding.
 
 Upload all seven files together: index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt.
-
-
-RELEASE 06 — CHERRI BRAND MARK + DEV MODE RESTORE
-- The homepage and Explore browser use the Cherri SVG mark supplied by the user, with a local text fallback if the remote image cannot load.
-- The three approved pending games remain in the homepage Developer Mode panel: BayDay.io, Newbz.io, and Hazmob FPS Save.
-- All 88 existing game cards are preserved; the earlier catalog entries and the later additions remain in the library. No duplicate cards were added.
-- External-only platform cards now also have an OPEN IN NEXUS BROWSER button. Existing game launch buttons continue to route through Explore.
-- Explore now has MOVE TO DEV MODE. Use it on a site that fails in the embedded browser; it saves that URL to a same-origin Dev Mode queue on the homepage. The homepage can retest or remove queued entries.
-- This is a browser-tab and compatibility-testing feature, not a network proxy. No third-party traffic relay or school/network-filter bypass is included. Publisher iframe restrictions and network policies remain in effect.
-
-RELEASE 06 UPLOAD
-Upload and replace all seven files together in the same GitHub Pages folder: index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt.
