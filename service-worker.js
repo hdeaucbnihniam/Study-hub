@@ -1,6 +1,6 @@
 /* First-party NEXUS shell cache only.
    Third-party game requests are never intercepted or proxied. */
-const CACHE_NAME = "nexus-shell-v7";
+const CACHE_NAME = "nexus-shell-v8";
 const SHELL_FILES = ["./", "./index.html", "./explore.html", "./play.html", "./emulator.html", "./rom-library.html", "./ai.html", "./apps.json", "./app-loader.js"];
 
 self.addEventListener("install", event => {
