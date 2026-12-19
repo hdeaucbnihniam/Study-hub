@@ -14,3 +14,9 @@ NEXUS AI UPDATE
 - Added ai.html with a general-purpose assistant plus NEXUS/game/emulator help, quick prompts, and saved chat history.
 - Added worker.js as a secure backend template using the OpenAI Responses API. Deploy it separately and store OPENAI_API_KEY as a server-side secret.
 - Added AI-SETUP.txt with setup steps. GitHub Pages alone cannot run the AI backend.
+
+RETRO GAME LIBRARY
+- rom-library.html adds a curated catalogue of free homebrew ROM releases.
+- Download buttons go to each developer's official download page.
+- Select PLAY IN NEXUS, then choose the ROM file you downloaded in emulator.html and press LOAD GAME.
+- NEXUS does not host or redistribute the ROM files.
