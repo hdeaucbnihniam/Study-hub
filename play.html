@@ -20,9 +20,10 @@ body{display:flex;flex-direction:column}.top{flex:0 0 auto;min-height:76px;paddi
 <script src="app-loader.js"></script>
 <script>
 const frame=document.getElementById('gameFrame'),outside=document.getElementById('openOutside'),loading=document.getElementById('loading');
+let loadNoticeTimer;
 function closeGameTab(){if(history.length>1)history.back();else location.href='index.html'}
 function showLaunchError(message){
-  loading.innerHTML='<div><strong>Unable to open this app</strong>'+message+'</div>';
+  loading.innerHTML='';const box=document.createElement('div');const title=document.createElement('strong');title.textContent='Unable to open this app';box.append(title,document.createTextNode(message));loading.append(box);
   outside.style.display='none';
 }
 (async function launch(){
@@ -31,8 +32,9 @@ function showLaunchError(message){
     document.title=launch.title+' — NEXUS INSTANT PLAY';
     document.getElementById('gameTitle').textContent=launch.title+' — PLAYING IN NEXUS';
     outside.href=launch.url;
+    frame.addEventListener('load',()=>{clearTimeout(loadNoticeTimer);loading.style.display='none'},{once:true});
     frame.src=launch.url;
-    frame.addEventListener('load',()=>{loading.style.display='none'},{once:true});
+    loadNoticeTimer=setTimeout(()=>{if(loading.style.display!=='none'){loading.innerHTML='';const box=document.createElement('div');const title=document.createElement('strong');title.textContent='Still waiting?';box.append(title,document.createTextNode('The publisher may take a while or may not allow embedded play. Try OPEN GAME OUTSIDE to visit its official page.'));loading.append(box);}},12000);
   }catch(error){
     showLaunchError(error.message||'Return to the NEXUS library and choose an app.');
   }

@@ -35,3 +35,17 @@ New files: apps.json, app-loader.js, service-worker.js.
 Upload these files together into the same GitHub Pages folder:
 index.html, explore.html, play.html, apps.json, app-loader.js,
 service-worker.js, and README.txt.
+
+
+REMOTE APP LOADING & BROWSER RELIABILITY UPDATE
+- The homepage's existing game cards continue to launch through play.html, which resolves the selected destination through the NEXUS app loader.
+- apps.json remains the same-origin catalog of official publisher destinations; it can be updated independently of the page code. No third-party content is relayed through NEXUS.
+- The Explore browser now includes per-tab back/forward history, reload, URL navigation, close-tab behavior, and an open-in-new-tab fallback. Tabs are separate browser views, not isolated browser processes.
+- The Instant Play screen now gives a clearer delayed-load message and preserves the official-site fallback. A publisher can still prevent iframe embedding; NEXUS cannot override that restriction.
+- The service-worker cache version was bumped so returning visitors can receive the updated first-party shell. Only NEXUS-owned files are cached.
+
+DEPLOYMENT CHECKLIST
+1. Upload all seven files in this ZIP to the same GitHub Pages directory, replacing the previous versions.
+2. Keep index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt together.
+3. Open the site once, then refresh Explore and Instant Play. If an embedded game is blank, test its official publisher link; this is an iframe/publisher limitation, not something the loader can force.
+4. No pending games were added in this update. BayDay.io, Newbz.io, and Hazmob FPS Save remain pending until you explicitly approve them.
