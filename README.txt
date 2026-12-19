@@ -56,3 +56,26 @@ NEXUS BROWSER TAB ROUTING UPDATE
 - The browser restores its saved tabs and opens the requested game as a new internal tab.
 - Slow/non-responding embeds are labeled DEV MODE CANDIDATE and can be opened at the publisher's official URL using OPEN IN NEW TAB.
 - No proxy or third-party traffic relay is included. Publisher iframe restrictions and network blocks remain enforced by the browser/network.
+
+
+RELEASE 05 — DEV MODE + NEXUS BRAND UPDATE
+- Added BayDay.io, Newbz.io, and Hazmob FPS Save to the Developer Mode testing channel, not the main game library.
+- Dev Mode is now visible from the homepage utility row; open it to see the three pending games.
+- Each testing card launches its official destination in a new tab of the NEXUS Browser.
+- Added an original NEXUS monogram/portal-style brand mark to the homepage and browser header.
+- No traffic proxy is included. NEXUS does not relay third-party requests or circumvent school/network filtering.
+- The browser can still be blocked by publisher iframe rules; use OPEN IN NEW TAB when a publisher disallows embedding.
+
+Upload all seven files together: index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt.
+
+
+RELEASE 06 — CHERRI BRAND MARK + DEV MODE RESTORE
+- The homepage and Explore browser use the Cherri SVG mark supplied by the user, with a local text fallback if the remote image cannot load.
+- The three approved pending games remain in the homepage Developer Mode panel: BayDay.io, Newbz.io, and Hazmob FPS Save.
+- All 88 existing game cards are preserved; the earlier catalog entries and the later additions remain in the library. No duplicate cards were added.
+- External-only platform cards now also have an OPEN IN NEXUS BROWSER button. Existing game launch buttons continue to route through Explore.
+- Explore now has MOVE TO DEV MODE. Use it on a site that fails in the embedded browser; it saves that URL to a same-origin Dev Mode queue on the homepage. The homepage can retest or remove queued entries.
+- This is a browser-tab and compatibility-testing feature, not a network proxy. No third-party traffic relay or school/network-filter bypass is included. Publisher iframe restrictions and network policies remain in effect.
+
+RELEASE 06 UPLOAD
+Upload and replace all seven files together in the same GitHub Pages folder: index.html, explore.html, play.html, apps.json, app-loader.js, service-worker.js, and README.txt.
