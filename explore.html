@@ -1,58 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXUS EXPLORE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090912">
+<title>NEXUS Browser</title>
 <style>
-:root{--bg:#080b16;--panel:#111a2e;--line:#344969;--cyan:#5ce7ff;--txt:#f3f6ff;--muted:#a5b2cf}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1b3159 0,#080b16 55%);color:var(--txt);font:16px system-ui,Arial}
-header{padding:18px max(18px,calc((100% - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #293957;flex-wrap:wrap}
-.logo{font-weight:950;font-size:24px;letter-spacing:2px}.logo span{color:var(--cyan)}.tag{font-size:12px;color:var(--muted);letter-spacing:1px}.head-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-a,button{font:inherit}.head-link,.tool-btn,.site-tab{border:1px solid #3a5077;background:#172541;color:#eaf3ff;border-radius:10px;padding:10px 14px;font-weight:850;text-decoration:none;cursor:pointer;white-space:nowrap}.head-link:hover,.tool-btn:hover,.site-tab:hover{border-color:var(--cyan)}
-main{max-width:1320px;margin:auto;padding:22px 18px 34px}.intro{color:var(--muted);margin:0 0 20px;max-width:900px;line-height:1.55}.browser-shell{background:linear-gradient(145deg,#111d34,#0c1425);border:1px solid #31486d;border-radius:18px;padding:14px;box-shadow:0 16px 40px #0005}.site-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 14px;scrollbar-width:thin}.site-tab.active{background:linear-gradient(90deg,#087e9c,#723db0);border-color:#71e6ff}.frame-wrap{width:100%;height:min(72vh,760px);min-height:420px;background:#ddd;border-radius:14px;overflow:hidden;position:relative}.frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#fff}.empty-state{position:absolute;inset:0;display:grid;place-items:center;color:#52617a;text-align:center;padding:20px;pointer-events:none}.empty-state strong{display:block;color:#27334b;font-size:20px;margin-bottom:7px}.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px}.tools input{flex:1;min-width:180px;background:#080f1e;border:1px solid #40577d;color:#fff;border-radius:10px;padding:12px;font:inherit}.tools button{border:1px solid #3c5076;background:#1b2945;color:#fff;border-radius:10px;padding:11px 15px;font-weight:850;cursor:pointer}.tools a{border:1px solid #3c5076;background:#1b2945;color:#fff;border-radius:10px;padding:11px 15px;font-weight:850;text-decoration:none}.nav-btn{border:1px solid #3c5076;background:#1b2945;color:#fff;border-radius:10px;padding:11px 13px;font-weight:850;cursor:pointer}.nav-btn:disabled{opacity:.4;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin:11px 2px 0;line-height:1.5}.tab-strip{display:flex;gap:7px;overflow-x:auto;margin-top:10px}.mini-tab{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0a1222;border:1px solid #344969;border-radius:9px;color:#eaf3ff;cursor:pointer;font-size:13px}.mini-tab.active{border-color:var(--cyan)}.mini-tab button{border:0;background:transparent;color:white;font-size:16px;cursor:pointer}
-@media(max-width:650px){main{padding:14px 10px}.browser-shell{padding:9px}.frame-wrap{height:65vh;height:65dvh;min-height:360px}.site-tab{padding:10px 12px;font-size:13px}.tools>*{flex:1}.tools input{min-width:100%}}
+:root{color-scheme:dark;--bg:#090912;--panel:#141421;--panel2:#1b1b2b;--line:#303047;--pink:#ff4fc8;--purple:#925cff;--text:#f7f4ff;--muted:#aaa6bd}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#10101a;border-bottom:1px solid var(--line)}.brand{font-weight:950;letter-spacing:1.6px;font-size:17px;white-space:nowrap}.brand span{color:var(--pink)}.top a{margin-left:auto;color:#e8dfff;text-decoration:none;border:1px solid var(--line);background:#1b1a29;border-radius:9px;padding:7px 11px;font-weight:800}
+.browser{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px;gap:9px}.tabs{display:flex;align-items:center;gap:7px;min-height:38px;overflow-x:auto;scrollbar-width:thin}.tab{display:flex;align-items:center;gap:9px;max-width:210px;min-width:100px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#151522;color:#d9d5e8;cursor:pointer;white-space:nowrap}.tab.active{background:#29203b;border-color:var(--purple);color:white}.tab .name{overflow:hidden;text-overflow:ellipsis}.tab .close{border:0;background:transparent;color:#aaa6bd;font-size:17px;padding:0 1px;cursor:pointer}.newtab{height:34px;min-width:36px;border:1px solid var(--line);border-radius:9px;background:#1a1928;color:white;font-size:19px;cursor:pointer}
+.toolbar{display:flex;align-items:center;gap:7px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.nav,.go,.external{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:#fff;padding:0 12px;font-weight:850;cursor:pointer;white-space:nowrap}.nav:disabled{opacity:.35;cursor:not-allowed}.address{height:38px;flex:1;min-width:80px;border:1px solid #39364f;border-radius:9px;background:#090912;color:white;padding:0 13px;font:inherit;outline:none}.address:focus{border-color:var(--pink);box-shadow:0 0 0 2px #ff4fc822}.go{background:linear-gradient(100deg,#a82d91,#6538b6);border-color:#a35bd0}.external{text-decoration:none;display:flex;align-items:center}.view{position:relative;flex:1;min-height:180px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}.view iframe.active{display:block}.blank{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:#11111c;color:var(--muted)}.blank strong{display:block;color:white;font-size:19px;margin-bottom:7px}.foot{font-size:11px;color:#8e89a3;padding:0 3px;line-height:1.4}
+@media(max-width:700px){.top{height:46px;flex-basis:46px}.brand{font-size:15px}.browser{padding:7px;gap:7px}.toolbar{flex-wrap:wrap}.address{order:2;flex-basis:calc(100% - 55px)}.go{order:3}.external{order:4;flex:1;justify-content:center}.nav{padding:0 10px}.view{min-height:160px}}
 </style>
 </head>
 <body>
-<header><div><div class="logo">NEXUS <span>BROWSER</span></div><div class="tag">WEBSITE BROWSER · SEPARATE FROM THE GAME LIBRARY</div></div><div class="head-actions"><a class="head-link" href="index.html">← HOME</a><span class="tag">RELEASE 04</span></div></header>
-<main>
-<p class="intro">Browse websites using the address bar or choose a website tab. This page is only the NEXUS Browser — your game library stays on the homepage.</p>
-<section class="browser-shell" aria-label="NEXUS website viewer">
-<div class="site-tabs" role="tablist" aria-label="Supported websites">
-<button class="site-tab active" role="tab" aria-selected="true" onclick="chooseSite('nowgg',this)">now.gg</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('xbox',this)">Xbox Cloud</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('geforce',this)">GeForce NOW</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('roblox',this)">Roblox</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('r6',this)">R6</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('bloxity',this)">Bloxity</button>
-<button class="site-tab" role="tab" aria-selected="false" onclick="chooseSite('custom',this)">Custom Website</button>
-</div>
-<div class="frame-wrap"><iframe id="siteFrame" title="Selected website" src="about:blank" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe><div class="empty-state" id="emptyState"><div><strong>NEXUS Website Viewer</strong>Select a website tab above or enter an address below.</div></div></div>
-<div class="tools"><button class="nav-btn" id="backBtn" type="button" onclick="goBack()" aria-label="Back" disabled>←</button><button class="nav-btn" id="forwardBtn" type="button" onclick="goForward()" aria-label="Forward" disabled>→</button><button class="nav-btn" type="button" onclick="reloadPage()" aria-label="Reload">↻</button><a id="openExternal" href="https://now.gg/" target="_blank" rel="noopener noreferrer">OPEN THIS SITE IN NEW TAB ↗</a><input id="address" type="url" inputmode="url" placeholder="https://example.com" aria-label="Website address"><button type="button" onclick="goToAddress()">GO</button></div>
-<div class="tab-strip" id="tabStrip" aria-label="Open pages"></div>
-<p class="note" id="status" aria-live="polite">If a site refuses to display here, use “Open this site in new tab.” NEXUS cannot change a website's embedding, sign-in, or network-access rules.</p>
-</section>
+<header class="top"><div class="brand">NEXUS <span>BROWSER</span></div><a href="./index.html">← HOME</a></header>
+<main class="browser" aria-label="NEXUS browser">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Browser tabs"></div>
+  <div class="toolbar">
+    <button class="nav" id="back" type="button" title="Back" aria-label="Back" disabled>←</button>
+    <button class="nav" id="forward" type="button" title="Forward" aria-label="Forward" disabled>→</button>
+    <button class="nav" id="reload" type="button" title="Reload" aria-label="Reload">↻</button>
+    <input class="address" id="address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Enter a website address" aria-label="Website address">
+    <button class="go" id="go" type="button">GO</button>
+    <a class="external" id="external" href="about:blank" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a>
+  </div>
+  <section class="view" id="view" aria-label="Website viewing area">
+    <div class="blank" id="blank"><div><strong>Welcome to NEXUS Browser</strong>Enter a website address above, then press GO.</div></div>
+  </section>
+  <div class="foot" id="status" aria-live="polite">Some websites do not allow embedded viewing. Use “Open in new tab” when a publisher requires its own browser page. School network restrictions still apply.</div>
 </main>
 <script>
-const sites={nowgg:{name:'now.gg',url:'https://now.gg/'},xbox:{name:'Xbox Cloud',url:'https://www.xbox.com/play'},geforce:{name:'GeForce NOW',url:'https://play.geforcenow.com/'},roblox:{name:'Roblox',url:'https://www.roblox.com/'},r6:{name:'R6',url:'https://chezburgar.github.io/R6/'},bloxity:{name:'Bloxity',url:'https://bloxity.io/'}};
-let pages=[],active=-1,nextId=0;
-let historyByPage=new Map();
-function normalize(raw){let value=(raw||'').trim();if(!value)return '';if(!/^https?:\/\//i.test(value))value='https://'+value;try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
-function addPage(url,name){const safe=normalize(url);if(!safe){document.getElementById('status').textContent='Enter a valid website address beginning with http:// or https://.';return}const page={id:++nextId,url:safe,name:name||new URL(safe).hostname,history:[safe],historyIndex:0};pages.push(page);active=pages.length-1;activatePage(active);document.getElementById('emptyState').style.display='none';document.getElementById('status').textContent='Opening '+safe+'. If the page stays blank, the publisher may block embedded viewing.'}
-function chooseSite(key,button){document.querySelectorAll('.site-tab').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});button.classList.add('active');button.setAttribute('aria-selected','true');if(key==='custom'){document.getElementById('address').focus();document.getElementById('status').textContent='Enter the address of a website you are permitted to access.';return}const item=sites[key];if(item)addPage(item.url,item.name)}
-function goToAddress(){const val=normalize(document.getElementById('address').value);if(!val){document.getElementById('status').textContent='Enter a valid website address.';return}if(active>=0)navigateActive(val);else addPage(val)}
-document.getElementById('address').addEventListener('keydown',e=>{if(e.key==='Enter')goToAddress()});
-document.getElementById('siteFrame').addEventListener('load',()=>{document.getElementById('status').textContent='Page response received. Some sites may still show a blank frame if they restrict embedding.'});
-function renderTabs(){const strip=document.getElementById('tabStrip');strip.innerHTML='';pages.forEach((p,i)=>{const item=document.createElement('div');item.className='mini-tab'+(i===active?' active':'');const label=document.createElement('span');label.textContent=p.name;item.appendChild(label);item.onclick=()=>activatePage(i);const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close '+p.name);close.onclick=e=>{e.stopPropagation();closePage(i)};item.appendChild(close);strip.appendChild(item)})}
-function activatePage(i){const p=pages[i];if(!p)return;active=i;document.getElementById('siteFrame').src=p.history[p.historyIndex];document.getElementById('address').value=p.history[p.historyIndex];document.getElementById('openExternal').href=p.history[p.historyIndex];document.getElementById('openExternal').textContent='OPEN '+p.name.toUpperCase()+' IN NEW TAB ↗';renderTabs();updateNavButtons()}
-function navigateActive(url){const p=pages[active];if(!p)return;const safe=normalize(url);if(!safe)return;p.history=p.history.slice(0,p.historyIndex+1);p.history.push(safe);p.historyIndex++;p.url=safe;activatePage(active);document.getElementById('status').textContent='Opening '+safe+'. If the page stays blank, the publisher may block embedded viewing.'}
-function goBack(){const p=pages[active];if(!p||p.historyIndex===0)return;p.historyIndex--;activatePage(active)}
-function goForward(){const p=pages[active];if(!p||p.historyIndex>=p.history.length-1)return;p.historyIndex++;activatePage(active)}
-function reloadPage(){const frame=document.getElementById('siteFrame');try{frame.contentWindow.location.reload()}catch(_){frame.src=pages[active]?.history[pages[active].historyIndex]||'about:blank'}}
-function updateNavButtons(){const p=pages[active];document.getElementById('backBtn').disabled=!p||p.historyIndex===0;document.getElementById('forwardBtn').disabled=!p||p.historyIndex>=p.history.length-1}
-function closePage(i){pages.splice(i,1);if(!pages.length){active=-1;document.getElementById('siteFrame').src='about:blank';document.getElementById('emptyState').style.display='grid';document.getElementById('address').value='';document.getElementById('tabStrip').innerHTML='';updateNavButtons();return}active=Math.min(active,pages.length-1);activatePage(active)}
-// Open a game/site passed from the homepage; otherwise show the default browser tab.
-const launchUrl=new URLSearchParams(window.location.search).get('url');
-if(launchUrl){addPage(launchUrl,new URL(normalize(launchUrl)).hostname)}else{addPage(sites.nowgg.url,sites.nowgg.name)}
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const tabsEl = $('tabs'), view = $('view'), address = $('address');
+  let tabs = [], activeId = null, nextId = 1;
+  const shortcuts = [
+    ['now.gg','https://now.gg/'],['Xbox Cloud','https://www.xbox.com/play'],
+    ['GeForce NOW','https://play.geforcenow.com/'],['Roblox','https://www.roblox.com/'],
+    ['Bloxity','https://bloxity.io/']
+  ];
+  function normalize(input) {
+    let value = String(input || '').trim();
+    if (!value) return '';
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) value = 'https://' + value;
+    try { const u = new URL(value); return ['http:','https:'].includes(u.protocol) ? u.href : ''; }
+    catch (_) { return ''; }
+  }
+  function activeTab(){ return tabs.find(t => t.id === activeId) || null; }
+  function render() {
+    tabsEl.replaceChildren();
+    for (const tab of tabs) {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'tab' + (tab.id === activeId ? ' active' : '');
+      b.setAttribute('role','tab'); b.setAttribute('aria-selected',String(tab.id === activeId));
+      const name = document.createElement('span'); name.className = 'name'; name.textContent = tab.name;
+      const close = document.createElement('span'); close.className = 'close'; close.textContent = '×'; close.setAttribute('role','button'); close.setAttribute('aria-label','Close tab');
+      close.addEventListener('click', e => { e.stopPropagation(); closeTab(tab.id); });
+      b.append(name,close); b.addEventListener('click',() => activate(tab.id)); tabsEl.append(b);
+    }
+    const plus = document.createElement('button'); plus.type='button'; plus.className='newtab'; plus.textContent='+'; plus.title='New tab'; plus.setAttribute('aria-label','New tab'); plus.addEventListener('click',newTab); tabsEl.append(plus);
+  }
+  function sync() {
+    const tab = activeTab();
+    for (const t of tabs) t.frame.classList.toggle('active',t.id === activeId);
+    $('blank').style.display = tab ? 'none' : 'grid';
+    address.value = tab ? tab.history[tab.index] : '';
+    $('external').href = tab ? tab.history[tab.index] : 'about:blank';
+    $('back').disabled = !tab || tab.index <= 0;
+    $('forward').disabled = !tab || tab.index >= tab.history.length - 1;
+    $('external').style.opacity = tab ? '1' : '.45';
+    render();
+  }
+  function activate(id) { if (!tabs.some(t => t.id === id)) return; activeId=id; sync(); }
+  function newTab(url='',name='New Tab') {
+    const frame=document.createElement('iframe'); frame.title=name; frame.loading='eager'; frame.allow='fullscreen; autoplay; gamepad; clipboard-read; clipboard-write'; frame.referrerPolicy='strict-origin-when-cross-origin';
+    const tab={id:nextId++,name,frame,history:[],index:-1}; tabs.push(tab); view.append(frame); activeId=tab.id;
+    if (url) navigate(url,true); else { frame.src='about:blank'; sync(); address.focus(); }
+  }
+  function navigate(raw,replace=false) {
+    const url=normalize(raw); if(!url){$('status').textContent='Enter a valid http:// or https:// website address.';return;}
+    let tab=activeTab(); if(!tab){newTab();tab=activeTab();}
+    if(replace && tab.index>=0){tab.history[tab.index]=url;}
+    else {tab.history=tab.history.slice(0,tab.index+1);tab.history.push(url);tab.index=tab.history.length-1;}
+    tab.name=new URL(url).hostname.replace(/^www\./,''); tab.frame.title=tab.name; tab.frame.src=url;
+    $('status').textContent='Loading '+url+' — if the viewing area stays blank, the website may prohibit iframe embedding or be blocked by the network.';
+    sync();
+  }
+  function closeTab(id) {
+    const i=tabs.findIndex(t=>t.id===id); if(i<0)return;
+    const [tab]=tabs.splice(i,1); tab.frame.remove();
+    if(activeId===id) activeId=tabs[Math.max(0,i-1)]?.id ?? null;
+    sync();
+  }
+  $('go').addEventListener('click',()=>navigate(address.value));
+  address.addEventListener('keydown',e=>{if(e.key==='Enter')navigate(address.value);});
+  $('back').addEventListener('click',()=>{const t=activeTab();if(t&&t.index>0){t.index--;t.frame.src=t.history[t.index];sync();}});
+  $('forward').addEventListener('click',()=>{const t=activeTab();if(t&&t.index<t.history.length-1){t.index++;t.frame.src=t.history[t.index];sync();}});
+  $('reload').addEventListener('click',()=>{const t=activeTab();if(t&&t.index>=0)t.frame.src=t.history[t.index];});
+  $('external').addEventListener('click',e=>{if(!activeTab())e.preventDefault();});
+  // Keyboard shortcut: Ctrl/Cmd+L focuses the address bar.
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){e.preventDefault();address.focus();address.select();}});
+  newTab();
+  // Compact quick-launch chips are appended as browser tabs, not game cards.
+  for (const [label,url] of shortcuts) {
+    const b=document.createElement('button'); b.type='button'; b.className='tab'; b.textContent=label; b.title='Open '+label;
+    b.addEventListener('click',()=>newTab(url,label)); tabsEl.insertBefore(b,tabsEl.lastElementChild);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
